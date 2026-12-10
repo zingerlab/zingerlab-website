@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zinger Lab</title>
+<meta name="claude:search" content="A black-and-white academic lab website for the Zinger Lab at the Technion, modelled on a clean single-scroll research group site. It has a home page with news, science, team, contact and funding sections, plus separate numbered publications, patents, values, outreach, lab-life photo gallery and accessibility pages, and an accessibility bar. Pure white pages, black text, very bold tight headlines and light grey waves scattered with small drawn nanovesicles.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, confident academic site; same structure as the reference lab site
+   IDEA   a fluid field where biomimetic nanovesicles drift, like the reference's floating antibodies
+   PICTURE pale blue flowing bands with scattered membrane-coated vesicles behind a huge tight headline
+   COLOUR pure white ground, black ink, light grey waves; no tinted fields
+   TYPE   Inter 800-900 tightly tracked for titles, Inter 400 for text
+   LAYOUT top bar; hero = picture field with headline at its foot; numbered sections stacked; phone keeps the same order */
+:root{color-scheme:light;--bg:#ffffff;--ink:#000000;--mut:#333333;--line:#e2e2e2;--sky:#f2f2f2;--card:#ffffff;--acc:#000000}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;letter-spacing:-.05em;line-height:1.02;text-wrap:balance;margin:0}
+h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(4vw,16px)}
+.lab{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.mut{color:var(--mut)}
+
+/* motion: drifting vesicles, headline rise, reveal on scroll, hover lifts */
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+@keyframes rise{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fl{animation:drift var(--t) ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.wavesg{animation:flow 14s ease-in-out infinite alternate}
+.field h1 .w{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.lead,.btns{animation:rise .9s .6s cubic-bezier(.2,.7,.2,1) both}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.card,.tcard,.grp li,.fund div,.grpph{transition:transform .35s ease,box-shadow .35s ease,border-color .35s}
+.card:hover,.fund div:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(0,0,0,.35);border-color:#000}
+.grp li img{transition:transform .45s ease,filter .45s ease}
+.grp li:hover img{transform:scale(1.04)}
+.grpph img{transition:transform 1.2s ease}.grpph:hover img{transform:scale(1.02)}
+.fund img{filter:grayscale(1);opacity:.8;transition:filter .4s,opacity .4s}
+.fund div:hover img{filter:none;opacity:1}
+.pill{transition:background .25s,color .25s,border-color .25s}
+.pill:hover{background:#000;color:#fff;border-color:#000}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:1.5px;background:#000;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+.logo img{transition:transform .4s ease}.logo:hover img{transform:rotate(-2deg) scale(1.03)}
+.refs li{transition:background .25s}.refs li:hover{background:#f6f6f6}
+.news article h3{transition:transform .3s}.news article:hover h3{transform:translateX(6px)}
+
+/* round two: progress bar, counters, parallax, drawn icons, marquee, slow zoom */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:#000;transform-origin:left;transform:scaleX(0);z-index:20}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-bottom:1px solid var(--line)}
+.stats div{padding:28px 12px 30px 0}
+.stats b{display:block;font-size:clamp(32px,4.2vw,56px);white-space:nowrap;font-weight:900;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:8px;font-size:14px;color:var(--mut)}
+@media(max-width:820px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats b{font-size:clamp(28px,6vw,40px)}}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#vg,.wavesp{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ico{width:76px;height:76px;margin-bottom:14px;display:block;padding:6px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff)}
+.ico *{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,300);stroke-dashoffset:0}
+.card.rv .ico *{stroke-dashoffset:var(--len,300);transition:stroke-dashoffset 1.6s .25s ease}
+.card.rv.in .ico *{stroke-dashoffset:0}
+.ico .dot{fill:var(--c);stroke:none;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+.ico .dot{transform-box:fill-box;transform-origin:center}
+.sec h2{position:relative;padding-bottom:14px}
+.sec h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:4px;background:#000;transform:scaleX(1);transform-origin:left;transition:transform 1s .3s cubic-bezier(.2,.7,.2,1)}
+.sec h2.rv::after{transform:scaleX(0)}.sec h2.rv.in::after{transform:scaleX(1)}
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .fund{display:flex;width:max-content;animation:slide 38s linear infinite}
+.mq:hover .fund{animation-play-state:paused}
+.mq .fund div{width:200px;flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+.grpph img{animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
+.grpph:hover img{transform:none}
+
+/* scroll companion: the lab's chameleon climbs down the page and changes colour as it scrolls */
+#buddy{position:fixed;right:-26px;top:0;width:190px;z-index:6;pointer-events:none;will-change:transform,filter;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+#buddy img{width:100%;height:auto;display:block;transform:scaleX(-1);pointer-events:auto;cursor:pointer;transition:transform .25s}
+#buddy:hover img{transform:scaleX(-1) scale(1.08) rotate(-6deg)}
+#buddy .bub{position:absolute;right:62%;top:-6px;background:#000;color:#fff;font:700 13px Inter,sans-serif;padding:8px 12px;border-radius:14px 14px 2px 14px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+#buddy:hover .bub,#buddy:focus-visible .bub{opacity:1;transform:none}
+body.on-life #buddy{display:none}
+.spark{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:4;animation:spark 1.4s ease-out forwards}
+@keyframes spark{from{opacity:.95;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.2)}}
+@media(max-width:900px){#buddy{width:110px;right:-30px;opacity:.85}}
+@media (prefers-reduced-motion:reduce){#buddy,.spark{display:none}}
+@media (prefers-reduced-motion:reduce){.mq .fund{flex-wrap:wrap;width:auto}#prog{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:14px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.06em;font-size:16px}
+.tech{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;padding-left:18px;border-left:1px solid #cfcfcf;text-decoration:none;line-height:1.15}
+.tech span{font-weight:800;font-size:17px;letter-spacing:.02em}
+.tech small{font-size:12px;color:var(--mut)}
+.tech img{height:52px;width:auto;display:block}
+.tech .tt{display:flex;flex-direction:column;justify-content:center}
+.tech:hover span{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.tech{padding-left:12px}.tech .tt{display:none}.tech img{height:42px}}
+.logo img{height:58px;width:auto;display:block}
+.lg-d{display:none!important}
+
+
+@media(max-width:640px){.logo img{height:46px}}
+nav{display:flex;flex-wrap:wrap;gap:2px 4px}
+nav a{text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:12px 8px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a.on{color:var(--ink)}
+:focus-visible{outline:3px solid #000;outline-offset:3px;border-radius:6px;box-shadow:0 0 0 6px #fff}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:#000;color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+.paused #buddy,.paused .spark{display:none}
+.motion{font:600 13px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #000;background:#fff;color:#000;cursor:pointer}
+.motion:hover{background:#000;color:#fff}
+@media(max-width:640px){nav{width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none;padding:10px 7px}}
+</style>
+<div id="prog" aria-hidden="true"></div>
+<a id="buddy" href="#lab-life" aria-label="Lab life: photos from our fun lab activities"><img src="img/chameleon.png" alt="" width="451" height="466"><span class="bub" aria-hidden="true">Click me! Lab life</span></a>
+<header><div class="wrap bar">
+  <a class="logo" href="#home" aria-label="The Zinger Lab, home"><img class="lg-l" src="img/logo.png" alt="The Zinger Lab, Inspired by Nature" width="618" height="240"><img class="lg-d" src="img/logo-dark.png" alt="" width="618" height="240"></a><a class="tech" href="https://www.technion.ac.il/en/" target="_blank" rel="noopener" aria-label="Technion – Israel Institute of Technology (opens in a new tab)"><img src="img/technion.png" alt="Technion – Israel Institute of Technology" width="192" height="192"><span class="tt"><span>Technion</span><small>Israel Institute of Technology</small></span></a>
+  <nav id="nav" aria-label="Main"><a href="#science">Science</a><a href="#team">Team</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#values">Values</a><a href="#outreach">Outreach</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<section class="page" id="p-home">
+<style>
+.field{position:relative;height:clamp(420px,62vw,640px);overflow:hidden}
+.field svg{position:absolute;inset:0;width:100%;height:100%}
+.field h1{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(20px,4vw,48px);font-size:clamp(42px,8vw,92px);max-width:12ch;font-weight:900}
+.hero .lab{margin:22px 0 0}
+.lead{font-size:clamp(19px,2.2vw,24px);line-height:1.4;max-width:40ch;margin:26px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:var(--bg)}
+.pill.l{border-color:var(--line);box-shadow:0 2px 10px color-mix(in srgb,var(--acc) 12%,transparent)}
+</style>
+<div class="wrap hero">
+  <div class="field"><svg id="art" viewBox="0 0 1100 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <h1>Engineering nanomedicine from the body's own materials.</h1></div>
+  <p class="lab">Home</p>
+  <p class="lead">We build biomimetic nanoparticles from human cell membranes, human breast milk and human plasma proteins, so a therapy addresses diseased tissue in the body's own biochemical language.</p>
+  <div class="btns"><a class="pill" href="#science">Explore the science</a><a class="pill l" href="#publications">View publications</a></div>
+  <div class="stats" aria-label="The lab in numbers">
+    <div><b data-n="31">31</b><span>refereed papers</span></div>
+    <div><b data-n="6">6</b><span>reviews</span></div>
+    <div><b data-n="7">7</b><span>patents and applications</span></div>
+    <div><b data-n="3169">3169</b><span>citations</span></div>
+    <div><b data-n="24">24</b><span>h-index</span></div>
+    <div><b data-n="27">27</b><span>invited lectures</span></div>
+    <div><b data-n="15">15</b><span>international and national awards</span></div>
+    <div><b data-n="1">1</b><span>company founded</span></div>
+  </div>
+</div>
+
+<style>
+.sec{padding-block:clamp(48px,7vw,96px)}
+.sec>.wrap>.lab{color:var(--mut)}
+.sec h2{font-size:clamp(40px,6vw,72px);margin:14px 0 28px}
+.news{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:0 32px}
+.news>div{display:contents}
+.news time{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:22px 0;border-top:1px solid var(--line)}
+.news article{padding:20px 0;border-top:1px solid var(--line)}
+.news p{margin:0;color:var(--mut)}
+@media(max-width:640px){.news{grid-template-columns:minmax(0,1fr)}.news time{padding-bottom:0}.news article{border:0;padding-top:4px}}
+</style>
+<section class="sec" id="news"><div class="wrap">
+  <p class="lab">01 / News</p>
+  <h2>What's new.</h2>
+  <div class="news" id="newslist"></div>
+</div></section>
+
+<style>
+.sci{background:var(--bg)}
+.intro{font-size:clamp(18px,2vw,21px);max-width:62ch;margin:0 0 34px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:22px;padding:clamp(22px,3vw,34px);border:1px solid var(--line)}
+.card .lab{color:var(--mut);font-size:12px;margin:0 0 6px}
+.card h3{font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.04em}
+.card p{margin:0;color:var(--mut)}
+.card .fund-l{margin-top:12px;font-size:14px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.duo .wide{grid-column:1/-1;background:#000;border-color:#000}.duo .wide h3{color:#fff}.duo .wide p{color:#d6d6d6;max-width:78ch}
+.sub{margin:64px 0 0}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec sci" id="science"><div class="wrap">
+  <p class="lab">02 / Science</p>
+  <h2>How it finds its way.</h2>
+  <p class="intro">Cells, milk and blood already carry the signals that tell the body where things belong. We take these human-derived materials apart and rebuild them as nanoparticles, in four translational programs.</p>
+  <div class="cards" id="programs"></div>
+  <p class="lab sub" style="color:var(--mut)">Design principles</p>
+  <h2>What makes it work.</h2>
+  <p class="intro">Across programs, five principles shape how we design, make and test biomimetic nanoparticles.</p>
+  <div class="duo" id="principles"></div>
+</div></section>
+
+<style>
+.tcard{background:var(--card);border-radius:22px;padding:clamp(22px,3vw,36px);border:1px solid var(--line)}
+.thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.thead h3{font-size:clamp(28px,3vw,36px);font-weight:800;letter-spacing:-.04em;margin:0}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mut)}
+.grp{padding:18px 0;border-bottom:1px solid var(--line)}
+.grp:last-child{border:0}
+.grp .lab{font-size:12px;margin:0 0 8px}
+.grp ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+.grp li{display:flex;flex-direction:column;gap:2px;font-weight:600;font-size:16px;line-height:1.3}
+.grp li span{color:var(--mut);font-size:14px;font-weight:400}
+.ph-i{aspect-ratio:1;width:100%;border-radius:16px;object-fit:cover;background:var(--sky);margin-bottom:8px;display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--acc);letter-spacing:-.02em}
+.pi-img{width:100%;max-width:190px;aspect-ratio:1;border-radius:20px;object-fit:cover;margin-bottom:16px;display:block}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pi p{margin:0 0 10px}
+.pi ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.alum{margin-top:40px}
+.grpph{margin:0 0 24px;background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.grpph img{display:block;width:100%;height:auto;aspect-ratio:2000/1128;object-fit:cover}
+.grpph figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px clamp(16px,2.4vw,26px);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.alum>h3{font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-.04em}
+@media(max-width:760px){.pi{grid-template-columns:minmax(0,1fr)}}
+.join{margin-top:24px;background:var(--bg);border:1px solid var(--ink);border-radius:22px;padding:clamp(22px,3vw,34px)}
+.join h3{font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.04em}
+.join p{margin:0;max-width:70ch}
+</style>
+<section class="sec" id="team"><div class="wrap">
+  <p class="lab">03 / Team</p>
+  <h2>Team.</h2>
+  <p class="intro">Chemical engineers, biomedical engineers, biotechnologists and clinicians working together in the Faculty of Chemical Engineering at the Technion.</p>
+  <figure class="grpph"><img src="img/group.jpg" alt="The Zinger Lab team and families outdoors among pine trees" width="2000" height="1128" loading="lazy"><figcaption><span>The Zinger Lab team</span><span>Technion · Haifa</span></figcaption></figure>
+  <div class="tcard">
+    <div class="thead"><h3>Zinger Lab</h3><span class="chip">TECHNION · HAIFA</span></div>
+    <div class="pi">
+      <div><img class="pi-img" src="img/team/assaf-zinger.jpg" alt="Prof. Assaf Zinger" width="480" height="480"><p class="lab" style="font-size:12px;margin:0 0 8px">Principal investigator</p><h3>Prof. Assaf Zinger</h3><p class="mut">Associate Professor, Faculty of Chemical Engineering. Head of the Bioinspired Nanoengineering and Translational Therapeutics Laboratory.</p></div>
+      <div>
+        <p>B.Sc. in Biomedical Engineering (2013), and M.Sc. (2016) and Ph.D. (2018) in Chemical Engineering at the Technion with Prof. Avi Schroeder. Postdoctoral fellow at Houston Methodist with Prof. Ennio Tasciotti (2018–2021), where he remains an adjunct faculty member. Independent investigator at the Technion since 2021 and Associate Professor since 2026.</p>
+        <ul><li>BSF Bergmann Memorial Research Award, 2026</li><li>CRS Young Investigator Award, 2025</li><li>Rita Levi-Montalcini Award, 2025</li><li>Fellow of the Royal Society of Chemistry, 2024</li><li>Alon Fellowship and Global Young Academy, 2022</li></ul>
+      </div>
+    </div>
+    <div id="teamlist"></div>
+  </div>
+  <div class="alum"><h3>Alumni</h3><div class="tcard" id="alumni" style="margin-top:16px"></div></div>
+  <div class="join"><h3>Join the laboratory</h3><p>We welcome applications from M.Sc. and Ph.D. candidates and postdoctoral fellows interested in biomimetic nanomaterials, drug delivery and translational nanomedicine. Send a CV and a short description of your research interests to <a href="mailto:assafzinger@technion.ac.il">assafzinger@technion.ac.il</a>.</p></div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ct .card p{color:var(--ink)}
+@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}}
+.fund{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.fund{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.fund div{background:#fff;border:1px solid var(--line);border-radius:16px;height:112px;display:grid;place-items:center;padding:14px 18px}
+.fund img{max-width:100%;max-height:80px;object-fit:contain}
+.fund a{display:grid;place-items:center;width:100%;height:100%;cursor:pointer;border-radius:12px}
+.fund2{font-size:14px;color:var(--mut);margin:16px 0 0}
+</style>
+<section class="sec" id="contact"><div class="wrap">
+  <p class="lab">04 / Contact</p>
+  <h2>Contact.</h2>
+  <div class="ct">
+    <div class="card"><p class="lab">Address</p><h3>Technion – Israel Institute of Technology</h3><p>Faculty of Chemical Engineering<br>Technion City, Haifa 3200003, Israel</p></div>
+    <div class="card"><p class="lab">Email</p><h3>Prof. Assaf Zinger</h3><p><a href="mailto:assafzinger@technion.ac.il">assafzinger@technion.ac.il</a><br><a href="https://orcid.org/0000-0001-7894-486X">ORCID 0000-0001-7894-486X</a></p></div>
+  </div>
+  <p class="lab" style="color:var(--mut);margin:64px 0 16px">Funding &amp; institutions</p>
+  <div class="mq"><div class="fund"><div><a href="https://erc.europa.eu/" target="_blank" rel="noopener" title="European Research Council" aria-label="European Research Council (opens in a new tab)"><img src="img/funders/erc.png" alt="European Research Council" loading="lazy"></a></div><div><a href="https://www.isf.org.il/" target="_blank" rel="noopener" title="Israel Science Foundation" aria-label="Israel Science Foundation (opens in a new tab)"><img src="img/funders/isf.png" alt="Israel Science Foundation" loading="lazy"></a></div><div><a href="https://www.bsf.org.il/" target="_blank" rel="noopener" title="US–Israel Binational Science Foundation" aria-label="US–Israel Binational Science Foundation (opens in a new tab)"><img src="img/funders/bsf.png" alt="US–Israel Binational Science Foundation" loading="lazy"></a></div><div><a href="https://www.icrfonline.org/" target="_blank" rel="noopener" title="Israel Cancer Research Fund" aria-label="Israel Cancer Research Fund (opens in a new tab)"><img src="img/funders/icrf.png" alt="Israel Cancer Research Fund" loading="lazy"></a></div><div><a href="https://www.cancer.org.il/" target="_blank" rel="noopener" title="Israel Cancer Association" aria-label="Israel Cancer Association (opens in a new tab)"><img src="img/funders/israel-cancer-association.png" alt="Israel Cancer Association" loading="lazy"></a></div><div><a href="https://ddrd-mafat.mod.gov.il/en" target="_blank" rel="noopener" title="Directorate of Defense R&amp;D, Neurotechnology Division" aria-label="Directorate of Defense R&amp;D, Neurotechnology Division (opens in a new tab)"><img src="img/funders/mafat-neurotechnology.png" alt="Directorate of Defense R&amp;D, Neurotechnology Division" loading="lazy"></a></div><div><a href="https://www.gov.il/en/departments/ministry_of_science_and_technology" target="_blank" rel="noopener" title="Israel Ministry of Science and Technology" aria-label="Israel Ministry of Science and Technology (opens in a new tab)"><img src="img/funders/most.png" alt="Israel Ministry of Science and Technology" loading="lazy"></a></div><div><a href="https://che.org.il/en/" target="_blank" rel="noopener" title="Alon Fellowship, Council for Higher Education" aria-label="Alon Fellowship, Council for Higher Education (opens in a new tab)"><img src="img/funders/alon-fellowship.png" alt="Alon Fellowship, Council for Higher Education" loading="lazy"></a></div><div><a href="https://globalyoungacademy.net/" target="_blank" rel="noopener" title="Global Young Academy" aria-label="Global Young Academy (opens in a new tab)"><img src="img/funders/global-young-academy.png" alt="Global Young Academy" loading="lazy"></a></div></div>
+  </div>
+  <p class="fund2">Also supported by the Planning and Budgeting Committee.</p>
+</div></section>
+</section>
+
+<style>
+.ph{position:relative;overflow:hidden;padding-top:clamp(60px,9vw,120px);padding-bottom:64px}
+.ph svg.bgw{position:absolute;inset:0 0 auto 0;width:100%;height:520px;z-index:-1}
+.crumb{display:flex;gap:28px;align-items:center}
+.crumb a{text-decoration:none}
+.ph h2{font-size:clamp(48px,7.5vw,84px);font-weight:900;margin:18px 0 26px;padding-bottom:28px;border-bottom:1.5px solid var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.legend{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;letter-spacing:.02em;color:var(--mut);background:var(--bg);margin-right:auto}
+.f{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mut);cursor:pointer}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.refs{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.refs li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.refs b.n{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.refs p{margin:0;font-size:16px}
+.refs li.hc{grid-template-columns:70px minmax(0,1fr) 92px}
+.refs .cv{width:92px;height:auto;border-radius:6px;box-shadow:0 6px 16px -8px rgba(0,0,0,.45);transition:transform .3s}
+.refs li:hover .cv{transform:rotate(-2deg) scale(1.04)}
+.cvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:26px 20px;margin-top:28px}
+.cvgrid figure{margin:0}.cvgrid img{width:100%;height:auto;border-radius:8px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);transition:transform .35s}
+.cvgrid figure:hover img{transform:translateY(-6px) rotate(-1.5deg)}
+.cvgrid figcaption{font-size:14px;margin-top:10px;line-height:1.35}.cvgrid figcaption b{display:block}
+@media(max-width:560px){.refs li.hc{grid-template-columns:44px minmax(0,1fr) 64px}.refs .cv{width:64px}}
+.pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pl a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:1.5px solid #000;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+.pl a:hover{background:#000;color:#fff}
+.pl .soon{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1.5px dashed #999;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#555}
+.refs u{text-decoration-thickness:1px;text-underline-offset:3px}
+.refs .tg{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+@media(max-width:560px){.refs li{grid-template-columns:44px minmax(0,1fr);gap:10px}.refs b.n{font-size:19px}}
+</style>
+<section class="page" id="p-publications" hidden><div class="wrap ph">
+  <svg class="bgw wv" aria-hidden="true" viewBox="0 0 1100 520" preserveAspectRatio="xMidYMin slice"></svg>
+  <div class="crumb"><a href="#home" class="lab">← Home</a><span class="lab">Publications</span></div>
+  <h2>Publications.</h2>
+  <div class="tools" role="group" aria-label="Filter publications by type"><span class="legend" title="Corresponding or co-corresponding author">† Corresponding author</span><button class="f" data-t="" aria-pressed="true">All</button><button class="f" data-t="a" aria-pressed="false">Articles</button><button class="f" data-t="r" aria-pressed="false">Reviews</button><button class="f" data-t="p" aria-pressed="false">Preprints</button><button class="f" data-t="c" aria-pressed="false" id="fcov" hidden>Covers</button></div>
+  <ol class="refs" id="publist"></ol>
+</div></section>
+
+<section class="page" id="p-patents" hidden><div class="wrap ph">
+  <svg class="bgw wv" aria-hidden="true" viewBox="0 0 1100 520" preserveAspectRatio="xMidYMin slice"></svg>
+  <div class="crumb"><a href="#home" class="lab">← Home</a><span class="lab">Patents</span></div>
+  <h2>Patents.</h2>
+  <ol class="refs" id="patlist"></ol>
+</div></section>
+
+<style>
+.vlead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.vlead p{font-size:clamp(18px,1.9vw,20px);margin:0 0 18px}
+.quote{border-left:3px solid #000;padding:6px 0 6px 22px;margin:0}
+.quote q{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.2;quotes:none}
+.quote span{display:block;color:var(--mut);font-size:15px;margin-top:10px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:40px 0 0}
+.vals div{border:1px solid var(--line);border-radius:18px;padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.vals b{font-size:40px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.vals h3{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:18px 0 0}
+.sub2{font-size:clamp(32px,4.5vw,52px);font-weight:900;letter-spacing:-.05em;margin:72px 0 18px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tri .card p+p{margin-top:12px}
+.ticks{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.ticks li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;font-size:18px}
+.ticks li b{font-weight:800}
+@media(max-width:820px){.vlead,.tri{grid-template-columns:minmax(0,1fr)}}
+.ol{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.ol li{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,190px);gap:18px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.ol b.n{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.ol h3{font-size:clamp(20px,2.2vw,24px);font-weight:800;letter-spacing:-.03em}
+.ol p{margin:0;color:var(--mut)}
+.ol a.go{justify-self:end;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #000;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
+.ol a.go:hover{background:#000;color:#fff}
+.ol small{display:block;margin-top:8px;font-size:13px;color:var(--mut);letter-spacing:.04em}
+.ol [dir=rtl]{text-align:right}
+@media(max-width:700px){.ol li{grid-template-columns:44px minmax(0,1fr)}.ol a.go{grid-column:2;justify-self:start}}
+.reach{border:1.5px solid #000;border-radius:22px;padding:clamp(22px,3vw,34px);margin:0 0 8px;font-size:clamp(18px,1.9vw,20px)}
+.reach p{margin:0 0 12px}.reach p:last-child{margin:0}
+</style>
+<section class="page" id="p-values" hidden><div class="wrap ph">
+  <svg class="bgw wv" aria-hidden="true" viewBox="0 0 1100 520" preserveAspectRatio="xMidYMin slice"></svg>
+  <div class="crumb"><a href="#home" class="lab">← Home</a><span class="lab">Values</span></div>
+  <h2>Values.</h2>
+  <div class="vlead">
+    <div>
+      <p>We strongly believe that the quality of someone's research is not defined by their religion, their gender, the colour of their skin, their choice of body art or the clothes they wear, and that a strong lab needs a diverse group of people whose different ideas and scientific approaches make for fruitful thinking.</p>
+      <p>We believe in pursuing new ideas, in multidisciplinary science and in working together as a team. We measure our impact by the patients' lives we improve, the phenomena we explore, the technologies we develop and the scientific careers we cultivate.</p>
+    </div>
+    <figure class="quote"><q dir="rtl" lang="he">״עדיף כישלון מפואר מחלומות במגירה״</q><span>Better a glorious failure than dreams left in a drawer. <a href="https://www.youtube.com/watch?v=OT0ngbHd4Fw" target="_blank" rel="noopener">Listen: Dudu Tassa, “Basof Mitargelim Lakol”</a></span></figure>
+  </div>
+  <div class="vals" id="vallist"></div>
+  <h3 class="sub2">Self-education and reflection.</h3>
+  <ul class="ticks">
+    <li><b>01</b>A monthly journal club.</li>
+    <li><b>02</b>An anonymous survey of the lab climate every four months, to raise awareness of and counter microaggressions and other practices that are out of line with our values.</li>
+    <li><b>03</b>Green lab spirit and actions.</li>
+    <li><b>04</b>A commitment to at least two days of volunteering every year.</li>
+  </ul>
+  <h3 class="sub2">Our training philosophy.</h3>
+  <p class="intro">Project decisions are made together by each trainee and Prof. Zinger. Every trainee is also a mentor, and trainees work in small focus groups that encourage brainstorming and data sharing. Lilach Caspi and Dr. Tamar Gross-Lev provide additional mentorship, bringing more than 26 years of research and science-coaching experience to the team.</p>
+  <div class="tri">
+    <div class="card"><p class="lab">01</p><h3>Undergraduates</h3><p>Undergraduates are hosted for an introduction to the scientific process and a chance to work on a current research question, mentored one-to-one by a graduate student or by Drs. Lifshitz and Zinger.</p><p>They commit to a consistent schedule for a defined period, take part in basic lab tasks, and over time learn to work increasingly independently.</p></div>
+    <div class="card"><p class="lab">02</p><h3>M.Sc.</h3><p>The M.Sc. focuses on learning to identify relevant scientific questions, conducting a critical literature survey, and training on a range of scientific protocols and instruments.</p><p>Students also sharpen their oral and written communication.</p></div>
+    <div class="card"><p class="lab">03</p><h3>Ph.D.</h3><p>The Ph.D. focuses on identifying relevant scientific questions and designing both hypothesis-driven and iterative engineering approaches to therapeutically relevant problems.</p><p>Students also sharpen their oral and written communication.</p></div>
+  </div>
+  <p class="note" style="font-size:13px;color:var(--mut);margin-top:22px">Text and ideas inspired by the Sangeeta Bhatia Lab at MIT.</p>
+</div></section>
+
+<section class="page" id="p-outreach" hidden><div class="wrap ph">
+  <svg class="bgw wv" aria-hidden="true" viewBox="0 0 1100 520" preserveAspectRatio="xMidYMin slice"></svg>
+  <div class="crumb"><a href="#home" class="lab">← Home</a><span class="lab">Outreach</span></div>
+  <h2>Outreach.</h2>
+  <div class="reach"><p>We are dedicated to helping others explore their passions and realise their ambitions, and we are proud to work with programs that increase the representation of under-represented groups in STEM.</p><p>To partner with us on a demonstration, webinar, tutorial or Q&amp;A session about our research, write to <a href="mailto:assafzinger@technion.ac.il">assafzinger@technion.ac.il</a>.</p></div>
+  <ol class="ol" id="outlist"></ol>
+</div></section>
+
+
+<section class="page" id="p-lab-life" hidden><div class="wrap ph life">
+  <div class="crumb"><a href="#home" class="lab">← Home</a><span class="lab">Lab life</span></div>
+  <div class="lhead">
+    <div><h2 tabindex="-1">Lab life.</h2><p class="intro">Science is better together. Here is what the Zinger Lab gets up to between experiments: trips, picnics, dinners, conferences, birthdays and a few long-running traditions.</p></div>
+    <img class="lcham" src="img/chameleon.png" alt="" width="451" height="466">
+  </div>
+  <nav class="ljump" aria-label="Jump to an event" id="ljump"></nav>
+  <div id="albums"></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lbx" id="lbx" type="button" aria-label="Close photo viewer">✕</button>
+  <button class="lbp" id="lbp" type="button" aria-label="Previous photo">‹</button>
+  <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+  <button class="lbn" id="lbn" type="button" aria-label="Next photo">›</button>
+</div>
+</section>
+<style>
+.life .lhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;border-bottom:1.5px solid #000;padding-bottom:24px;margin-bottom:22px}
+.life .lhead h2{border:0;padding:0;margin:18px 0 10px}
+.life .lhead .intro{margin:0}
+.lcham{width:clamp(110px,16vw,190px);height:auto;animation:bob 3.5s ease-in-out infinite;transform-origin:bottom center}
+@keyframes bob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
+.ljump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.ljump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--c);color:#000;text-decoration:none;font-size:14px;font-weight:600;transition:background .2s,color .2s}
+.ljump a:hover{background:var(--c);color:#fff}
+.alb{padding:34px 0;border-top:1px solid var(--line)}
+.alb header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:6px}
+.alb h3{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.04em;margin:0}
+.alb .when{display:inline-block;background:var(--c);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.02em}
+.alb p{margin:0 0 18px;color:var(--mut);max-width:70ch}
+.ph-grid{columns:3 240px;column-gap:12px}
+.ph-grid button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;break-inside:avoid;position:relative}
+.ph-grid img{display:block;width:100%;height:auto;transition:transform .5s ease}
+.ph-grid button:hover img{transform:scale(1.04)}
+.ph-grid button::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 0 var(--c);transition:box-shadow .25s}
+.ph-grid button:hover::after{box-shadow:inset 0 0 0 5px var(--c)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%;padding:56px 0 24px}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);border-radius:10px;object-fit:contain}
+.lb figcaption{color:#fff;font-size:15px;text-align:center}
+.lb button{background:none;border:0;color:#fff;font-size:44px;cursor:pointer;min-height:64px}
+.lbx{position:absolute;top:10px;right:14px;font-size:28px!important}
+@media(max-width:600px){.lb{grid-template-columns:44px minmax(0,1fr) 44px}.life .lhead{grid-template-columns:minmax(0,1fr)}.lcham{justify-self:end;margin-top:-20px}}
+</style>
+<section class="page" id="p-accessibility" hidden><div class="wrap ph" style="max-width:900px">
+  <div class="crumb"><a href="#home" class="lab">← Home</a><span class="lab">Accessibility</span></div>
+  <h2 tabindex="-1">Accessibility statement.</h2>
+  <div class="acc">
+    <p>The Zinger Lab is part of the Technion – Israel Institute of Technology and follows the <a href="https://www.technion.ac.il/en/accessaility-statement/" target="_blank" rel="noopener">Technion accessibility statement<span class="sr"> (opens in a new tab)</span></a>. We want this website to be usable by everyone, including people with disabilities, and we work to meet the Israeli Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard IS 5568, which is based on the W3C Web Content Accessibility Guidelines (WCAG) 2.0 at level AA.</p>
+    <h3>What we have done</h3>
+    <ul>
+      <li>Black text on a white background throughout, with contrast well above the level AA minimum.</li>
+      <li>The whole site works with a keyboard alone, with a clearly visible focus outline and a "Skip to main content" link at the top of every page.</li>
+      <li>A clear heading structure and page landmarks for screen readers, and text alternatives for every meaningful image. Decorative drawings are hidden from screen readers.</li>
+      <li>Hebrew content is marked as Hebrew and shown right-to-left, so screen readers pronounce it correctly.</li>
+      <li>Text can be enlarged with the accessibility bar or to 200% with the browser's zoom, and the layout adapts to phones and tablets.</li>
+      <li>Works with Chrome, Firefox, Safari and Edge, and on mobile devices.</li>
+      <li>An accessibility bar, opened with the round button at the bottom left of every page, to enlarge the text, switch to high contrast or to inverted colours (light text on a dark background), underline all links and stop animations. Your choices are remembered on your device.</li>
+      <li>All moving content can also be stopped with the "Pause animations" button at the bottom of every page, and it is switched off automatically for anyone whose device is set to reduce motion. The site has no flashing content.</li>
+      <li>Links that open another website say so for screen-reader users.</li>
+    </ul>
+    <h3>Known limitations</h3>
+    <ul>
+      <li>Some linked articles, videos and documents on other websites are not under our control and may not be fully accessible.</li>
+      <li>Funder logos are images; each has a text alternative with the funder's full name.</li>
+    </ul>
+    <h3>Contact us about accessibility</h3>
+    <p>If you have difficulty using any part of this website, or would like information in another format, please contact us and we will do our best to help: <a href="mailto:assafzinger@technion.ac.il">assafzinger@technion.ac.il</a>.</p>
+    <p>Technion accessibility coordinator: Dikla Nachman, 073-378-1956, <a href="mailto:adminlogistic@technion.ac.il">adminlogistic@technion.ac.il</a>. Technion web support centre: 04-829-5600, <a href="mailto:wp@technion.ac.il">wp@technion.ac.il</a>. For physical accessibility on campus, see <a href="https://accessibility.net.technion.ac.il/" target="_blank" rel="noopener">Campus accessibility<span class="sr"> (opens in a new tab)</span></a>.</p>
+    <p class="mut">This statement was last updated in December 2026.</p>
+  </div>
+</div></section>
+<style>.acc{font-size:17px}.acc h3{font-size:24px;font-weight:800;letter-spacing:-.03em;margin:34px 0 10px}.acc ul{padding-left:20px;margin:0}.acc li{margin:6px 0}</style>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.ftech{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}.ftech img{width:28px;height:28px}
+</style>
+
+<div class="ax" id="ax">
+  <button class="axb" id="axb" type="button" aria-expanded="false" aria-controls="axp" aria-label="Accessibility options"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2.2" fill="currentColor"/><path d="M4 8.2l8 1.3 8-1.3M12 9.5v5.2M12 14.7l-3.6 6.3M12 14.7l3.6 6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="axp" id="axp" role="region" aria-label="Accessibility options" hidden>
+    <p class="axt">Accessibility</p>
+    <div class="axrow" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-ax="fs-" aria-label="Decrease text size">A−</button><button type="button" data-ax="fs0" aria-label="Reset text size">A</button><button type="button" data-ax="fs+" aria-label="Increase text size">A+</button></div>
+    <button type="button" class="axt2" data-ax="hc" aria-pressed="false">High contrast</button>
+    <button type="button" class="axt2" data-ax="inv" aria-pressed="false">Inverted colours (light on dark)</button>
+    <button type="button" class="axt2" data-ax="ul" aria-pressed="false">Underline all links</button>
+    <button type="button" class="axt2" data-ax="mo" aria-pressed="false">Stop animations</button>
+    <button type="button" class="axt2 axr" data-ax="reset">Reset all</button>
+    <a href="#accessibility" class="axl">Accessibility statement</a>
+  </div>
+</div>
+<style>
+.ax{position:fixed;left:14px;bottom:14px;z-index:40;font-family:Inter,system-ui,sans-serif}
+.axb{width:54px;height:54px;border-radius:50%;border:2px solid #fff;background:#000;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.axp{position:absolute;left:0;bottom:66px;width:min(300px,calc(100vw - 28px));background:#fff;color:#000;border:2px solid #000;border-radius:16px;padding:16px;display:grid;gap:8px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.axp[hidden]{display:none}
+.axt{margin:0 0 4px;font-weight:800;font-size:18px}
+.axrow{display:flex;align-items:center;gap:6px}.axrow span{margin-right:auto;font-size:15px}
+.axrow button,.axt2{min-height:44px;border:1.5px solid #000;background:#fff;color:#000;border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;padding:0 12px}
+.axrow button{min-width:48px}
+.axt2{text-align:left}
+.axt2[aria-pressed=true]{background:#000;color:#fff}
+.axr{border-style:dashed}
+.axl{font-size:14px;color:#000;text-align:center;padding:6px}
+html.hc{--mut:#000;--line:#000;--sky:#fff}
+html.hc body{color:#000;background:#fff}
+html.hc a{text-decoration:underline}
+html.hc .card,html.hc .tcard,html.hc .fund div,html.hc .vals div{border:2px solid #000}
+html.hc .wv,html.hc .wavesp{display:none}
+html.hc .note,html.hc .mut,html.hc small,html.hc .stats span,html.hc .ol p,html.hc .alb p,html.hc .news p,html.hc .card p{color:#000!important}
+html.hc .fund img{filter:none;opacity:1}
+html.inv{filter:invert(1) hue-rotate(180deg);background:#000}
+html.inv img,html.inv .ph-i img,html.inv video{filter:invert(1) hue-rotate(180deg)}
+html.ul a{text-decoration:underline!important;text-underline-offset:3px}
+</style>
+<footer><div class="wrap"><span>© 2026 The Zinger Lab · <a class="ftech" href="https://www.technion.ac.il/en/" target="_blank" rel="noopener" aria-label="Technion – Israel Institute of Technology (opens in a new tab)"><img src="img/technion.png" alt="" width="24" height="24">Technion – Israel Institute of Technology</a></span><span><a href="#publications">Publications</a> · <a href="#values">Values</a> · <a href="#outreach">Outreach</a> · <a href="#team">Join us</a> · <a href="#contact">Contact</a> · <a href="#lab-life">Lab life</a> · <a href="#accessibility">Accessibility</a></span><button class="motion" id="motion" type="button" aria-pressed="false">Pause animations</button></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const news=[
+ ['October 2026','Assaf Zinger promoted to Associate Professor','Prof. Zinger was promoted to Associate Professor in the Faculty of Chemical Engineering at the Technion.'],
+ ['2026','Nano Letters paper on biomimetic RNA delivery accepted','Anat Lyubin Haimov and colleagues show that co-assembling membrane proteins with lipid nanoparticles enables biomimetic RNA delivery with enhanced cell-dependent interactions.'],
+ ['2026','ACS Nano: drug-free immunotherapy for triple-negative breast cancer','Ofri Vizenblit and colleagues report immunotherapeutic biomimetic nanoparticles that treat triple-negative breast cancer without a drug payload.'],
+ ['2026','Sivan Arber completes her PhD','Congratulations to Sivan Arber, the lab\'s first Ph.D. graduate, whose work on selective membrane-protein enrichment was published in Small.'],
+ ['2026','BSF Bergmann Memorial Research Award','Assaf Zinger received the Bergmann Memorial Research Award from the US–Israel Binational Science Foundation.'],
+ ['2026','Welcome Dr. Devorah Cahn','Dr. Devorah Cahn joined the lab as a postdoctoral fellow, as a Fulbright, Zuckerman and Azrieli scholar.'],
+ ['2026','New preprint: breastfeeding transfers maternal immune cells','Si Naftaly and colleagues show that breastfeeding enables systemic transfer of functional maternal immune cells to neonates (bioRxiv).'],
+ ['2026','New funding for brain injury and neuronal targeting','New grants from the Directorate of Defense R&D, for microglia-inspired nanoparticles after traumatic brain injury, and from the BSF, for reproducible neuron-targeting nanoparticles.'],
+ ['2026','Orbitrap Astral for the Technion Proteomics Center','Prof. Zinger is a co-PI on the NIS 4.1M national infrastructure award that brought an Orbitrap Astral mass spectrometer to the Technion.'],
+ ['2025','CRS Young Investigator and Rita Levi-Montalcini awards','Assaf Zinger received the Controlled Release Society Young Investigator Award and the Rita Levi-Montalcini Award.'],
+ ['2025','Human breast milk boosts intestinal permeability','Si Naftaly and colleagues published in the Journal of Controlled Release on using human breast milk to improve oral absorption of nanoparticles and macromolecules.']
+];
+document.getElementById('newslist').innerHTML=news.map(n=>`<div><time>${esc(n[0])}</time><article><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></article></div>`).join('');
+
+const programs=[
+ ['Human breast milk','Oral delivery','We study how breast milk carries its components across the infant gut and use it as a blueprint for breast milk biomimetic nanoparticles that deliver drugs by mouth instead of by injection.','Funded by ERC Starting Grant MILKOSOMES'],
+ ['Tumor and immune-cell membranes','Cancer immunotherapy','We design immunotherapeutic biomimetic nanoparticles that reshape the tumor microenvironment of triple-negative breast cancer without a drug payload, and nanoparticles made from resected tumors for personalized, prophylactic immunotherapy.','Funded by ISF, ICRF, Israel Cancer Association, MOST'],
+ ['Neuron- and microglia-inspired membranes','Traumatic brain injury','We build humanized nanovesicles that target neurons and microglia-inspired nanoparticles that attenuate neuroinflammation after brain injury, and we map how particle size controls distribution in the brain.','Funded by Directorate of Defense R&D, BSF'],
+ ['Pregnancy and women\'s health','Women\'s health','Pregnant women are largely left out of drug development, leaving few safe treatment options during pregnancy. Building on our perspective in Nature Reviews Bioengineering, we design nanomedicines for the therapeutic challenges of pregnancy, and we treat sex as a biological variable, from sex-dependent responses to liposomal therapy to how maternal immune cells reach the newborn through breastfeeding.','Gross Lev & Zinger, Nature Reviews Bioengineering, 2025']
+];
+const icons=[
+ '<svg class="ico" aria-hidden="true" focusable="false" style="--c:#0a84ff" viewBox="0 0 64 64"><path style="--len:150" d="M32 6C24 20 16 29 16 40a16 16 0 0 0 32 0C48 29 40 20 32 6Z"/><circle class="dot" cx="27" cy="40" r="3"/><circle class="dot" cx="37" cy="45" r="2.4" style="animation-delay:.6s"/><circle class="dot" cx="34" cy="33" r="2" style="animation-delay:1.2s"/></svg>',
+ '<svg class="ico" aria-hidden="true" focusable="false" style="--c:#f07a00" viewBox="0 0 64 64"><circle style="--len:110" cx="30" cy="34" r="17"/><circle style="--len:50" cx="24" cy="30" r="6"/><circle style="--len:40" cx="36" cy="40" r="5"/><circle class="dot" cx="52" cy="14" r="3"/><circle class="dot" cx="54" cy="30" r="2.5" style="animation-delay:.8s"/><circle class="dot" cx="46" cy="8" r="2" style="animation-delay:1.4s"/></svg>',
+ '<svg class="ico" aria-hidden="true" focusable="false" style="--c:#7d4cdb" viewBox="0 0 64 64"><circle style="--len:60" cx="22" cy="32" r="8"/><path style="--len:120" d="M30 32h26M44 32l8-10M44 32l8 10M14 26 6 16M14 38 6 48M22 24V8"/><circle class="dot" cx="56" cy="32" r="3"/><circle class="dot" cx="52" cy="22" r="2.4" style="animation-delay:.7s"/></svg>',
+ '<svg class="ico" aria-hidden="true" focusable="false" style="--c:#e0457b" viewBox="0 0 64 64"><path style="--len:170" d="M32 8c-11 0-20 9-20 22 0 14 9 26 20 26s20-12 20-26C52 17 43 8 32 8Z"/><path style="--len:70" d="M36 26a8 8 0 1 0-4 15c3 0 5-2 5-5s-2-4-4-4"/><circle class="dot" cx="20" cy="46" r="2.6"/><circle class="dot" cx="45" cy="44" r="2.2" style="animation-delay:.7s"/><circle class="dot" cx="44" cy="18" r="2" style="animation-delay:1.3s"/></svg>'];
+document.getElementById('programs').innerHTML=programs.map((r,i)=>`<div class="card">${icons[i]}<p class="lab">${esc(r[1])}</p><h3>${esc(r[0])}</h3><p>${esc(r[2])}</p><p class="fund-l">${esc(r[3])}</p></div>`).join('');
+const principles=[
+ ['Defined membrane composition','We select which membrane proteins go onto a particle, and in what amount, so biomimetic nanoparticles are defined materials rather than copies of a whole membrane.'],
+ ['Fabrication by design','We compare turbulent jet mixing, microfluidics and extrusion, and choose the method that gives the particle performance we need, reproducibly.'],
+ ['Human proteins and the corona','We build particles from human plasma proteins and measure the proteins that coat them in blood, including signatures that could predict CAR-T therapy toxicities.'],
+ ['Seeing it work in vivo','Intravital imaging shows us where particles go and what they do, and we treat biological variables such as sex and pregnancy as part of the design.']
+,
+ ['Translational science','We only pursue ideas we truly believe can reach the clinic. From the first experiment we think about the patient, how the particle will be manufactured and the regulatory path ahead, we work side by side with clinicians, and we protect our inventions so they can move toward patients: seven patents and applications, and one company founded so far.','wide']
+];
+document.getElementById('principles').innerHTML=principles.map(p=>`<div class="card${p[2]?' wide':''}"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
+
+const PH=['devorah-cahn','niv-skrabyanskis','hila-elbaz','lipaz-glam','noa-eden','alva-lafer','anat-lyubin','eden-pichotto','ilana-elizarov','lilach-caspi','ofri-vizenblit','rawan-mahajne','roni-baron','shir-erez','si-naftaly','sivan-arber','sivan-barash','tamar-gross-lev'];
+const slug=n=>n.replace(/^Dr\. /,'').toLowerCase().replace(/[^a-z]+/g,'-').replace(/-+$/,'');
+const ini=n=>n.replace(/^Dr\. /,'').split(/[\s-]+/).map(w=>w[0]).slice(0,2).join('');
+const pic=m=>{const k=m[2]||slug(m[0]);return PH.includes(k)?`<img class="ph-i" src="img/team/${k}.jpg" alt="${esc(m[0])}" loading="lazy" width="240" height="240">`:`<div class="ph-i" aria-hidden="true">${esc(ini(m[0]))}</div>`};
+const grp=(t,l)=>`<div class="grp"><p class="lab">${esc(t)}</p><ul>${l.map(m=>`<li>${pic(m)}${esc(m[0])}<span>${esc(m[1]||'')}</span></li>`).join('')}</ul></div>`;
+document.getElementById('teamlist').innerHTML=[
+ grp('Research associate and lab manager',[['Dr. Tamar Gross-Lev','Research Associate'],['Lilach Caspi','Lab Manager','lilach-caspi']]),
+ grp('Postdoctoral fellows',[['Dr. Devorah Cahn','Fulbright, Zuckerman and Azrieli scholar']]),
+ grp('Ph.D. students',[['Si Naftaly-Kiros','','si-naftaly'],['Rawan Mahajne','','rawan-mahajne'],['Ofri Vizenblit','direct Ph.D.'],['Ilana Elizarov'],['Alva Lafer'],['Anat Lyubin'],['Noa Eden'],['Eden Pichotto','direct Ph.D.'],['Niv Skrabyanskis']]),
+ grp('M.Sc. students',[['Hila Elbaz'],['Lipaz Glam'],['Yael Minkov']])
+].join('');
+document.getElementById('alumni').innerHTML=[
+ grp('Former Ph.D. students',[['Sivan Arber','2021–2026']]),
+ grp('Former M.Sc. students',[['Sivan Barash','2021–2023, cum laude'],['Shir Erez','2022–2024, summa cum laude'],['Roni Baron','2022–2024, cum laude'],['Anat Lyubin','2023–2025']])
+].join('');
+
+/* publications: authors, title, journal, year, details, type a/r/p, corresponding */
+const pubs=[
+ ['Naftaly S, Gross Lev T, Angel A, Haimovich-Caspi L, Erez S, Yanovich-Ben-Uriel C, Brunwasser-Meirom M, Aran D, Zinger A','Breastfeeding Enables Systemic Transfer of Functional Maternal Immune Cells to Neonates','bioRxiv',2026,'','p',1],
+ ['Lyubin Haimov A, Barash Shahar S, Gross Lev T, Elizarov I, Pichotto E, Mhajne R, Haimovich Caspi L, Zinger A','Co-Assembly of Membrane Proteins and Lipid Nanoparticles Enables Biomimetic RNA Delivery with Enhanced Cell-Dependent Interactions','Nano Lett',2026,'accepted','a',1],
+ ['Vizenblit O, Mhajne R, Zinger A','Drug-free Immunotherapeutic Biomimetic Nanoparticles for Treating Triple-Negative Breast Cancer','ACS Nano',2026,'20(8):7001–7021','a',1],
+ ['Arber-Raviv S, Mhajne R, Ben-Eliezer M, Gross-Lev T, Zinger A','Selective Membrane Protein Enrichment Enables Defined Biomimetic Nanoparticles for Endothelial Targeting','Small',2026,'e13548','a',1],
+ ['Regev-Yehishalom O, Vizenblit O, Osmanov V, Hendel G, Zinger A, Bianco-Peled H','An injectable kappa-carrageenan/konjac-glucomannan microgel platform for localized and controlled release of doxorubicin-loaded biomimetic nanoparticles','Carbohydr Polym',2026,'125786','a',1],
+ ['Choudhary A, Rosh I, Hussein Y, Netser S, Shemen A, Suliman T, Rike WA, Simchi L, Shklyar B, Abu-Akel A, Zinger A, Offen D, Wagner S, Stern S','Extracellular vesicles from stem cells rescue cellular phenotypes and behavioral deficits in SHANK3-associated ASD neuronal and mouse models','Cell Death Dis',2026,'','a',0],
+ ['Gross Lev T, Zinger A','Designing nanomedicine to overcome therapeutic challenges in pregnancy','Nat Rev Bioeng',2025,'1–3','r',1],
+ ['Elizarov I, Mhajne R, Vizenblit O, Zinger A','Engineering Biomimetic Nanoparticle Performance Through Fabrication Method Selection: Turbulent Jet Mixing, Microfluidics, and Extrusion','Small Methods',2025,'e01770','a',1],
+ ['Naftaly S, Pery T, Mhajne R, Ashkar A, Davidovich-Pinhas M, Zinger A','Harnessing the Potential of Human Breast Milk to Boost Intestinal Permeability for Nanoparticles and Macromolecules','J Control Release',2025,'379:768–785','a',1],
+ ['Regev-Yehishalom O, Peleg-Evron O, Zinger A, Bianco-Peled H','Synergistic Kappa-Carrageenan/Konjac-Glucomannan Hydrogels for the Tunable and Controlled Release of Biomimetic Nanoparticles','Int J Biol Macromol',2025,'306:141461','a',1],
+ ['Binici B, Rattray Z, Zinger A, Perrie Y','Exploring the impact of commonly used ionizable and pegylated lipids on mRNA-LNPs: A combined in vitro and preclinical perspective','J Control Release',2025,'377:162–173','a',0],
+ ['Baudo G, Flinn H, Holcomb M, Tiwari A, Soriano S, Taraballi F, Godin B, Zinger A, Villapol S','Sex dependent improvement in traumatic brain injury outcomes after liposomal delivery of dexamethasone in mice','Bioeng Transl Med',2024,'e10647','a',1],
+ ['Mancino C, Pollet J, Zinger A, Jones KM, Villar MJ, Leao AC, Adhikari R, Versteeg L, Tyagi Kundu R, Strych U, Giordano F, Hotez P, Bottazzi ME, Taraballi F, Poveda C','Harnessing RNA technology to advance therapeutic vaccine antigens against Chagas disease','ACS Appl Mater Interfaces',2024,'16(13):15832–15846','a',1],
+ ['Zinger A','Unleashing the potential of cell biomimetic nanoparticles: Strategies and challenges in their design and fabrication for therapeutic applications','J Control Release',2023,'358:591–600','r',1],
+ ['Zinger A','Speak up! But how?','Nat Rev Bioeng',2023,'1:684–686','r',1],
+ ['Einoch Amor R, Zinger A, Broza YY, Schroeder A, Haick H','Artificially intelligent nanoarray detects various cancers by liquid biopsy of volatile markers','Adv Healthc Mater',2022,'11(17):2200356','a',0],
+ ['Poley M, Mora-Raimundo P, Shammai Y, Kaduri M, Koren L, Adir O, Shklover J, Shainsky-Roitman J, Ramishetti S, Man F, De Rosales R, Zinger A, Peer D, Ben-Aharon I, Schroeder A','Nanoparticles accumulate in the female reproductive system during ovulation affecting cancer treatment and fertility','ACS Nano',2022,'16(4):5246–5257','a',1],
+ ['Zinger A, Cvetkovic C, Sushnitha M, Naoi T, Baudo G, Anderson M, Shetty A, Basu N, Covello J, Tasciotti E, Amit M, Xie T, Taraballi F, Krencik R','Humanized Biomimetic Nanovesicles for Neuron Targeting','Adv Sci',2021,'2101437','a',1],
+ ['Zinger A, Soriano S, Baudo G, De Rosa E, Taraballi F, Villapol S','Biomimetic nanoparticles as a theranostic tool for traumatic brain injury','Adv Funct Mater',2021,'2100722','a',1],
+ ['Zinger A, Sushnitha M, Naoi T, Baudo G, De Rosa E, Chang J, Tasciotti E, Taraballi F','Enhancing inflammation targeting using tunable leukocyte-based biomimetic nanoparticles','ACS Nano',2021,'15(4):6326–6339','a',1],
+ ['Zinger A, Cooke JP, Taraballi F','Biomimetic nano drug delivery carriers for treating cardiovascular diseases','Nanomedicine',2021,'33:102360','r',1],
+ ['Zinger A, Brozovich A, Pasto A, Sushnitha M, Martinez JO, Evangelopoulos M, Boada C, Tasciotti E, Taraballi F','Bioinspired extracellular vesicles: lessons learned from nature for biomedicine and bioengineering','Nanomaterials',2020,'10:2172','r',1],
+ ['Amit M, Takahashi H, Dragomir MP, Lindemann A, Gleber-Netto FO, Pickering CR, Anfossi S, Osman AA, Cai Y, Wang R, Knutsen E, Shimizu M, Ivan C, Rao X, Wang J, Silverman DA, Tam S, Zhao M, Caulin C, Zinger A, Tasciotti E, Dougherty PM, El-Naggar A, Calin GA, Myers JN','Loss of p53 drives neuron reprogramming in head and neck cancer','Nature',2020,'578(7795):449–454','a',0],
+ ['Boada C, Zinger A, Tsao C, Zhao P, Martinez JO, Hartman K, Naoi T, Sukhovershin R, Sushnitha M, Molinaro R, Trachtenberg B, Cooke JP, Tasciotti E','Rapamycin-loaded biomimetic nanoparticles reverse vascular inflammation','Circ Res',2020,'126(1):25–37','a',0],
+ ['Zinger A, Baudo G, Naoi T, Giordano F, Lenna S, Massaro M, Ewing A, Kim HR, Tasciotti E, Yustein JT, Taraballi F','Reproducible and Characterized Method for Ponatinib Encapsulation into Biomimetic Lipid Nanoparticles as a Platform for Multi-Tyrosine Kinase-Targeted Therapy','ACS Appl Bio Mater',2020,'3(10):6737–6745','a',0],
+ ['Bochner F, Mohan V, Zinger A, Golani O, Schroeder A, Sagi I, Neeman M','Intravital imaging of vascular anomalies and extracellular matrix remodeling in orthotopic pancreatic tumors','Int J Cancer',2020,'146(8):2209–2217','a',0],
+ ['Molinaro R, Martinez JO, Zinger A, De Vita A, Storci G, Arrighetti N, De Rosa E, Hartman KA, Basu N, Taghipour N, Corbo C, Tasciotti E','Leukocyte-mimicking nanovesicles for effective doxorubicin delivery to treat breast cancer and melanoma','Biomater Sci',2020,'8(1):333–341','a',0],
+ ['Zinger A, Koren L, Adir O, Poley M, Alyan M, Yaari Z, Noor N, Krinsky N, Simon A, Gibori H, Krayem M, Mumblat Y, Kasten S, Ofir S, Fridman E, Milman N, Lubtow MM, Liba L, Shklover J, Shainsky-Roitman J, Binenbaum Y, Hershkovitz D, Gil Z, Dvir T, Luxenhofer R, Satchi-Fainaro R, Schroeder A','Collagenase nanoparticles enhance the penetration of drugs into pancreatic tumors','ACS Nano',2019,'13(10):11008–11021','a',0],
+ ['Molinaro R, Pastò A, Corbo C, Taraballi F, Giordano F, Martinez JO, Zhao P, Wang X, Zinger A, Boada C, Hartman KA, Tasciotti E','Macrophage-derived nanovesicles exert intrinsic anti-inflammatory properties and prolong survival in sepsis through a direct interaction with macrophages','Nanoscale',2019,'11(28):13576–13586','a',0],
+ ['Abumanhal-Masarweh H, Da Silva D, Poley M, Zinger A, Goldman E, Krinsky N, Kleiner R, Shenbach G, Schroeder JE, Shklover J, Shainsky-Roitman J, Schroeder A','Tailoring the lipid composition of nanoparticles modulates their cellular uptake and affects the viability of triple negative breast cancer cells','J Control Release',2019,'307:331–341','a',0],
+ ['Abumanhal-Masarweh H, Koren L, Zinger A, Yaari Z, Krinsky N, Kaneti G, Dahan N, Lupu-Haber Y, Suss-Toby E, Weiss-Messer E, Schlesinger-Laufer M, Shainsky-Roitman J, Schroeder A','Sodium bicarbonate nanoparticles modulate the tumor pH and enhance the cellular uptake of doxorubicin','J Control Release',2019,'296:1–13','a',0],
+ ['Zinger A, Adir O, Alper M, Simon A, Poley M, Tzror C, Yaari Z, Krayem M, Kasten S, Nawy G, Herman A, Nir Y, Akrish S, Klein T, Shainsky-Roitman J, Hershkovitz D, Schroeder A','Proteolytic nanoparticles replace a surgical blade by controllably remodeling the oral connective tissue','ACS Nano',2018,'12(2):1482–1490','a',0],
+ ['Karny A, Zinger A, Kajal A, Shainsky-Roitman J, Schroeder A','Therapeutic nanoparticles penetrate leaves and deliver nutrients to agricultural crops','Sci Rep',2018,'8(1):1–10','a',0],
+ ['Krinsky N, Kaduri M, Zinger A, Shainsky-Roitman J, Goldfeder M, Benhar I, Hershkovitz D, Schroeder A','Synthetic cells synthesize therapeutic proteins inside tumors','Adv Healthc Mater',2018,'7(9):1701163','a',0],
+ ['Goldman E, Zinger A, Da Silva D, Yaari Z, Kajal A, Vardi-Oknin D, Goldfeder M, Schroeder JE, Shainsky-Roitman J, Hershkovitz D, Schroeder A','Nanoparticles target early-stage breast cancer metastasis in vivo','Nanotechnology',2017,'28(43):43LT01','a',0],
+ ['Dror S, Sander L, Schwartz H, Sheinboim D, Barzilai A, Dishon Y, Apcher S, Golan T, Greenberger S, Barshack I, Malcov H, Zilberberg A, Levin L, Nessling M, Friedmann Y, Igras V, Barzilay O, Vaknine H, Brenner R, Zinger A, Schroeder A, Gonen P, Khaled M, Erez N, Hoheisel JD, Levy C','Melanoma miRNA trafficking controls tumour primary niche formation','Nat Cell Biol',2016,'18(9):1006–1017','a',0],
+ ['Yaari Z, Da Silva D, Zinger A, Goldman E, Kajal A, Tshuva R, Barak E, Dahan N, Hershkovitz D, Goldfeder M, Shainsky-Roitman J, Schroeder A','Theranostic barcoded nanoparticles for personalized cancer medicine','Nat Commun',2016,'7(1):1–10','a',0],
+ ['Zoabi N, Golani-Armon A, Zinger A, Reshef M, Yaari Z, Vardi-Oknin D, Shatsberg Z, Shomar A, Shainsky-Roitman J, Schroeder A','The Evolution of Tumor-Targeted Drug Delivery: From the EPR Effect to Nanoswimmers','Isr J Chem',2013,'53(9-10):719–727','r',0]
+];
+const typeName={a:'',r:'Review',p:'Preprint'};
+const fmtA=(a,c)=>{let s=esc(a);if(c)s=s.replace(/Zinger A(?=,|$)/,'Zinger A†');return s.replace(/Zinger A†?/,m=>`<b>${m}</b>`)};
+/* journal covers: add an entry per cover, keyed by the start of the paper's title, with the image in img/covers/ */
+const covers={};
+const coverOf=p=>{for(const k in covers)if(p[1].toLowerCase().startsWith(k.toLowerCase()))return covers[k];return null};
+if(Object.keys(covers).length)document.getElementById('fcov').hidden=false;
+/* links per paper: add a DOI (doi) or a PDF file in pdfs/ (pdf), keyed by the start of the title.
+   Without a DOI, "Article" opens an exact-title search on PubMed (or Google Scholar where PubMed does not index the work). */
+const links={};
+const notPubMed=['Breastfeeding Enables','The Evolution of Tumor-Targeted','Speak up!'];
+const linkOf=p=>{for(const k in links)if(p[1].toLowerCase().startsWith(k.toLowerCase()))return links[k];return {}};
+const artURL=p=>{const l=linkOf(p);if(l.doi)return 'https://doi.org/'+l.doi;if(/accepted|in press/i.test(p[4]))return '';
+ const words=p[1].replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
+ return notPubMed.some(k=>p[1].startsWith(k))?'https://scholar.google.com/scholar?q='+encodeURIComponent(words):'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(words)};
+let filt='';
+const drawPubs=()=>{
+ if(filt==='c'){const C=pubs.filter(p=>coverOf(p));document.getElementById('publist').innerHTML=`<li style="display:block;border:0"><div class="cvgrid">${C.map(p=>`<figure><img src="img/covers/${esc(coverOf(p))}" alt="Cover of ${esc(p[2])}, ${p[3]}, featuring our paper" loading="lazy"><figcaption><b>${esc(p[2])}, ${p[3]}</b>${esc(p[1])}</figcaption></figure>`).join('')}</div></li>`;return}
+ const L=pubs.map((p,i)=>[p,pubs.length-i]).filter(x=>!filt||x[0][5]===filt);
+ document.getElementById('publist').innerHTML=L.map(([p,n])=>{const cv=coverOf(p);return `<li${cv?' class="hc"':''}><b class="n">${n}</b><p>${fmtA(p[0],p[6])}. “${esc(p[1])}”. <u>${esc(p[2])}</u>, <b>${p[3]}</b>${p[4]?', '+esc(p[4]):''}${typeName[p[5]]?`<span class="tg">${typeName[p[5]]}</span>`:''}${cv?'<span class="tg">Cover</span>':''}<span class="pl">${artURL(p)?`<a href="${artURL(p)}" target="_blank" rel="noopener" aria-label="Article: ${esc(p[1])} (opens in a new tab)">Article <span aria-hidden="true">↗</span></a>`:'<span class="soon">In press</span>'}${linkOf(p).pdf?`<a href="pdfs/${esc(linkOf(p).pdf)}" target="_blank" rel="noopener" aria-label="PDF: ${esc(p[1])} (opens in a new tab)">PDF <span aria-hidden="true">↓</span></a>`:''}</span></p>${cv?`<img class="cv" src="img/covers/${esc(cv)}" alt="Journal cover featuring this paper" loading="lazy">`:''}</li>`}).join('');
+};
+for(const b of document.querySelectorAll('.f'))b.addEventListener('click',()=>{filt=b.dataset.t;for(const o of document.querySelectorAll('.f'))o.setAttribute('aria-pressed',o===b?'true':'false');drawPubs();window.__tag&&setTimeout(window.__tag,30)});
+drawPubs();
+
+const pats=[
+ ['Zinger A, Arber-Raviv S, Barash-Sahar S, Liubin-Haimov A','Membrane protein-functionalized lipid nanoparticles and delivery methods','US Provisional Patent Application 64/204,523','2026'],
+ ['Zinger A, Naftaly-Kiros S','Human breast milk for enhanced intestinal permeability','US Provisional Patent Application 63/965,454','2026'],
+ ['Sushnitha M, Taraballi F, Zinger A, Mancino C','Biomimetic proteolipid nanovesicles for delivery of nucleic acids','WO2024249782A3','2024'],
+ ['Zinger A, Cvetkovic CE, Krencik RC, Tasciotti E, Taraballi F','Neurosome/astrosome compositions and methods of use','US20250090460A1','2022'],
+ ['Zinger A, Taraballi F','Tunable leukocyte-based biomimetic nanoparticles and methods of use','US20220280428A1','2022'],
+ ['Schroeder A, Zinger A','Collagenase loaded liposomes for enhancing drug delivery','EP3743048A1','2021'],
+ ['Schroeder A, Zinger A, Herman A','Delivery system comprising a proteolytic enzyme or effector thereof for use in a method for oral treatment and uses thereof','US20190151423A1','2021']
+];
+document.getElementById('patlist').innerHTML=pats.map((p,i)=>`<li><b class="n">${pats.length-i}</b><p>${esc(p[0]).replace('Zinger A','<b>Zinger A</b>')}. ${esc(p[1])}. ${esc(p[2])}, <b>${p[3]}</b></p></li>`).join('');
+
+
+const vals=['To be human beings','To be fearless and curious','To be collaborative and generous with our time and resources','To pursue science that is excellent, rigorous and true','To have fun!'];
+document.getElementById('vallist').innerHTML=vals.map((v,i)=>`<div><b>${String(i+1).padStart(2,'0')}</b><h3>${esc(v)}</h3></div>`).join('');
+const outs=[
+ ['Alpha: Future Scientists','Alpha is a Technion program for talented and gifted high-school students who have finished 9th grade. It integrates them into modern scientific research, exposes them to research at a high level, and gives them the tools to carry out independent research at an academic level.','https://excellence.technion.ac.il/en/'],
+ ['First International Chemical Engineering Department Conference','Our Ph.D. student Si Naftaly was on the organizing committee of this conference, which brought leading young scientists from around the world to Israel.','https://chemeng.technion.ac.il/en/'],
+ ['“Nano-Taxis” shuttle therapeutics to neurons','Prof. Assaf Zinger and Dr. Caroline Cvetkovic of the Center for Neuroregeneration at Houston Methodist Research Institute created a new way to deliver medicine to neurons in a targeted manner.','https://chemeng.technion.ac.il/en/'],
+ ['Technion Magazine','A new faculty publication.','https://www.dmag.co.il/pub/technion/Ta21/36/'],
+ ['From drug delivery to cellular communication: targeting the cells’ way','In this Teatime Webinar, Prof. Zinger explains how lessons from nature, and from how cells communicate across distant sites, help tailor drug-delivery carriers to encapsulate different cargos and reach specific sites in the body.','https://www.sciencedirect.com/science/article/abs/pii/S0168365923002900'],
+ ['Humanized biomimetic nanovesicles for neuron targeting','Researchers from the Technion and Houston Methodist Research Institute developed microscopic carriers that can deliver drugs to parts of the brain to treat injuries and diseases.','https://www.jpost.com/science/nano-vehicles-could-deliver-meds-to-treat-brain-trauma-disease-study-683539'],
+ ['Surgery without a single incision (interview, Hebrew)','A short Hebrew interview about our Neurosomes technology, from 52:05 to 58:40.','https://omny.fm/shows/three-who-know/b3223dad-64c0-44b2-95ed-add4008bbac5'],
+ ['Nano Taxis','Customizable nanovesicles that enable next-generation functionalized theranostics to promote neuroregeneration.','https://www.technion.ac.il/2021/10/%d7%9e%d7%a9%d7%9c%d7%95%d7%97-%d7%99%d7%a9%d7%99%d7%a8-%d7%9c%d7%aa%d7%90%d7%99-%d7%94%d7%a2%d7%a6%d7%91/'],
+ ['How Watson met his Crick','Students, faculty and alumni describe how they first became interested in the Technion and how it changed their lives.','https://ats.org/about/faces-of-the-technion/assaf-zinger/'],
+ ['Surgery without a single incision','Israeli researchers combined nanotechnology with a biological enzyme to create an enzymatic blade that could replace the surgical scalpel.','https://www.israel21c.org/orthodontic-surgery-without-a-single-incision/'],
+ ['Enzymatic blade','The approach spares the pain of orthodontic surgery and significantly shortens tissue recovery.','https://www.technion.ac.il/en/2018/02/orthodontic-surgery-with-an-enzymatic-blade-no-incision-necessary/'],
+ ['Welcoming the National Board','The American Technion Society Detroit chapter welcomed the national Board of Directors to Detroit.','https://ats.org/events/national-board-of-directors-meeting-fall-2022/'],
+ ['Technion’s global relations','Technion President Peretz Lavie and Assaf Zinger gave a joint presentation at an event in Bal Harbour.','https://www.sun-sentinel.com/2024/08/16/weizmann-hebrew-u-and-technion-among-worlds-top-100-schools/'],
+ ['The story behind the first YICRS','How the first Young Israeli Controlled Release Society conference was set up to share knowledge, with participants encouraged to ask questions and to mingle.','https://www.controlledreleasesociety.org/news/how-first-young-israeli-controlled-release-society-yicrs-conference-was-established'],
+ ['Nanotechnology could redefine oral surgery','Liposomal nanoparticles containing collagenase were placed under the gums in rats. The enzyme diffused out and was activated by calcium naturally found in the mouth.','https://medicalxpress.com/news/2018-02-nanotechnology-redefine-oral-surgery.html'],
+ ['Technology replaces scalpel','In ACS Nano, Technion researchers described a nanotechnology that replaces the surgical scalpel with an “enzymatic blade”.','https://speciality.medicaldialogues.in/orthodontic-surgery-technology-replaces-scalpel-with-an-enzymatic-blade?infinitescroll=1'],
+ ['Postdoc Assaf Zinger tours the US','As a postdoctoral fellow, Assaf Zinger toured the US as one of Israel’s rising stars and exemplary scientists.','https://issuu.com/instituteforacademicmedicine/docs/methodology_spring_2019'],
+ ['Thanks to this Israeli breakthrough, orthodontia could be a matter of months','“People have been using knives to cut tissue for 4,000 years,” says Assaf Zinger, who set out to replace the scalpel in gum surgery with enzymes.','https://www.haaretz.com/science-and-health/2015-04-14/ty-article/cream-shortens-orthodontia-to-months/0000017f-e304-d75c-a7ff-ff8d16560000'],
+ ['בדרך לפוסט','כ-100 סטודנטים לתארים מתקדמים מאוניברסיטאות שונות השתתפו בכנס מדעי-הנדסי שנערך בטכניון במסגרת פעילות האגודה הישראלית למתן מבוקר של ביו-חומרים. המטרה: לייצר מפגש וחילופי ידע בין סטודנטים לתארים מתקדמים העוסקים בתחום זה.','https://www.technion.ac.il/2017/03/%d7%91%d7%93%d7%a8%d7%9a-%d7%9c%d7%a4%d7%95%d7%a1%d7%98/','he'],
+ ['חידוש בחדר הניתוח: ללא חיתוך, ללא כאב וללא פחד','חוקרים בפקולטה להנדסה כימית ע"ש וולפסון בטכניון פיתחו טכנולוגיה המחליפה את סכין המנתחים בחומרים ביולוגיים טבעיים.','https://www.maariv.co.il/lifestyle/health/Article-624679','he'],
+ ['Alumnus Dr. Assaf Zinger','Technion alumnus Assaf Zinger (B.Sc. 2012, Ph.D. 2018) is one of Israel’s rising stars in biomedical engineering and nanoparticles.','https://ats.org/about/faces-of-the-technion/assaf-zinger/']
+];
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+document.getElementById('outlist').innerHTML=outs.map((o,i)=>{const he=o[3]==='he';return `<li><b class="n">${String(i+1).padStart(2,'0')}</b><div${he?' dir="rtl" lang="he"':''}><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p><small dir="ltr">${esc(host(o[2]))}</small></div><a class="go" href="${esc(o[2])}" target="_blank" rel="noopener" aria-label="${esc((he?'לכתבה: ':'Read more: ')+o[0])} (opens in a new tab)">${he?'לכתבה':'Read more'} <span aria-hidden="true">↗</span></a></li>`}).join('');
+/* waves and vesicles */
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const waves=(W,H,n)=>{let s='';for(let i=0;i<n;i++){const y=H*(.08+i*.9/n),a=30+rnd()*50,ph=rnd()*W;s+=`<path d="M-50 ${y.toFixed(0)} C ${(W*.25+ph*.1).toFixed(0)} ${(y-a).toFixed(0)}, ${(W*.55).toFixed(0)} ${(y+a).toFixed(0)}, ${W+50} ${(y-a*.4).toFixed(0)}" fill="none" stroke="#f0f0f0" stroke-width="${(26+rnd()*40).toFixed(0)}" stroke-linecap="round" opacity="${(.45+rnd()*.4).toFixed(2)}"/>`}return s};
+const ves=(x,y,r,a)=>{let s=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(0)})"><circle r="${r.toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;for(let k=0;k<6;k++){const t=k*Math.PI/3;s+=`<line x1="${(Math.cos(t)*r).toFixed(1)}" y1="${(Math.sin(t)*r).toFixed(1)}" x2="${(Math.cos(t)*(r+5)).toFixed(1)}" y2="${(Math.sin(t)*(r+5)).toFixed(1)}" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>`}return s+`<circle r="${(r*.35).toFixed(1)}" fill="#000" opacity=".18"/></g>`};
+const fl=v=>`<g class="fl" style="--dx:${(rnd()*40-20).toFixed(0)}px;--dy:${(rnd()*30-15).toFixed(0)}px;--r:${(rnd()*60-30).toFixed(0)}deg;--t:${(7+rnd()*8).toFixed(1)}s;animation-delay:-${(rnd()*8).toFixed(1)}s">${v}</g>`;
+let art=`<rect width="1100" height="640" fill="#ffffff"/><g class="wavesp"><g class="wavesg">`+waves(1100,640,9)+`</g></g>`;
+art+='<g id="vg">';for(let i=0;i<42;i++){const x=30+rnd()*1040,y=20+rnd()*600;art+=fl(ves(x,y,7+rnd()*7,rnd()*60))}art+='</g>';
+document.getElementById('art').innerHTML=art;
+{const h=document.querySelector('.field h1');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${(i*.07).toFixed(2)}s">${esc(w)}</span>`).join(' ');}
+/* reveal blocks below the first screen as they scroll in; visible at once if unsupported */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+ const tag=()=>{let i=0;for(const el of document.querySelectorAll('.sec h2,.intro,.card,.news>div>article,.grpph,.tcard,.join,.fund div,.refs li,.vals div,.ticks li,.ol li,.alb')){if(el.classList.contains('rv'))continue;const r=el.getBoundingClientRect();if(r.top<innerHeight)continue;el.classList.add('rv');el.style.transitionDelay=((i++%4)*.07)+'s';io.observe(el)}};
+ window.__tag=tag;setTimeout(tag,50);
+}
+for(const w of document.querySelectorAll('.wv'))w.innerHTML=waves(1100,520,6);
+
+
+/* round two of motion */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{const fd=document.querySelector('.mq .fund');if(fd&&!still)fd.innerHTML+=fd.innerHTML.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');}
+if(!still){
+ const pg=document.getElementById('prog');
+ addEventListener('scroll',()=>{const h=document.documentElement;pg.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`},{passive:true});
+ const fieldEl=document.querySelector('.field'),vg=document.getElementById('vg'),wp=document.querySelector('.wavesp');
+ fieldEl.addEventListener('pointermove',e=>{const r=fieldEl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;vg.style.transform=`translate(${x*-28}px,${y*-18}px)`;wp.style.transform=`translate(${x*12}px,${y*8}px)`});
+ fieldEl.addEventListener('pointerleave',()=>{vg.style.transform='';wp.style.transform=''});
+ const fmt=n=>n.toLocaleString('en-US');
+ const co=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){co.unobserve(e.target);const b=e.target,n=+b.dataset.n,t0=performance.now(),d=1400;const step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=fmt(v);if(k<1)requestAnimationFrame(step)};b.textContent='0';requestAnimationFrame(step)}},{threshold:.4});
+ for(const b of document.querySelectorAll('.stats b'))co.observe(b);
+}
+
+/* scroll companion */
+if(!still){
+ const cols=['#ff2d55','#ff9500','#ffcc00','#34c759','#00c7ff','#5856d6','#ff2d92'];
+ const bd=document.getElementById('buddy');let last=scrollY,ticking=false,lastSpark=0;
+ const place=()=>{ticking=false;const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight),vh=innerHeight,sz=bd.offsetWidth;
+  const y=vh*.12+p*(vh*.78-sz)+Math.sin(p*14)*vh*.04,x=Math.sin(p*9)*-26,v=Math.min(Math.abs(scrollY-last),80);
+  const dir=Math.sign(scrollY-last+.0001),tilt=Math.max(-14,Math.min(14,(scrollY-last)*.35));
+  bd.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(tilt+Math.sin(p*30)*4).toFixed(1)}deg) scale(${(1+v/500).toFixed(3)})`;
+  bd.style.filter=`drop-shadow(0 10px 14px rgba(0,0,0,.18)) hue-rotate(${(p*360).toFixed(0)}deg) saturate(1.15)`;
+  last=scrollY;const now=performance.now();
+  if(v>2&&now-lastSpark>70&&document.querySelectorAll('.spark').length<40){lastSpark=now;const r=bd.getBoundingClientRect();
+   for(let k=0;k<2;k++){const d=document.createElement('i');d.className='spark';const c=cols[Math.floor(Math.random()*cols.length)];
+    d.style.cssText=`left:${r.left+r.width*(.25+Math.random()*.3)}px;top:${r.top+r.height*(.3+Math.random()*.4)}px;background:${c};--sx:${(-30-Math.random()*90).toFixed(0)}px;--sy:${((Math.random()-.5)*80).toFixed(0)}px;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px`;
+    document.body.appendChild(d);d.addEventListener('animationend',()=>d.remove())}}
+ };
+ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(place)}},{passive:true});
+ addEventListener('resize',place);place();
+ /* hero vesicles scatter as the page scrolls away */
+ const vgs=document.getElementById('vg');
+ addEventListener('scroll',()=>{const k=Math.min(scrollY/600,1);vgs.parentNode.style.transform=`translateY(${(k*-60).toFixed(1)}px)`;vgs.parentNode.style.opacity=(1-k*.5).toFixed(2)},{passive:true});
+}
+
+/* lab life page */
+const albums=[["brainstorm-2024", "July 2024", "Brainstorming day", "A full day of big ideas, whiteboards and, most importantly, very good sandwiches.", [["brainstorm-2024-1.jpg", 1100, 825], ["brainstorm-2024-2.jpg", 1100, 825], ["brainstorm-2024-3.jpg", 1100, 825]]], ["dinner-2024", "August 2024", "Summer lab dinner", "A home-cooked evening together before the new academic year.", [["dinner-2024-1.jpg", 1100, 825], ["dinner-2024-2.jpg", 1100, 825], ["dinner-2024-3.jpg", 825, 1100]]], ["seminars-2024", "August–September 2024", "Seminar season", "Shir's graduation seminar and Sivan's mid-PhD seminar. Proud of you both!", [["seminars-2024-1.jpg", 825, 1100], ["seminars-2024-2.jpg", 1100, 825], ["seminars-2024-3.jpg", 1100, 825], ["seminars-2024-4.jpg", 825, 1100]]], ["picnic-2024", "May 2024", "Lab picnic in the woods", "Hammocks, swings, families and a picnic blanket that never ends.", [["picnic-2024-1.jpg", 1100, 825], ["picnic-2024-2.jpg", 1100, 825], ["picnic-2024-3.jpg", 1100, 825], ["picnic-2024-4.jpg", 825, 1100], ["picnic-2024-5.jpg", 1100, 825], ["picnic-2024-6.jpg", 825, 1100]]], ["birthday-2024", "May 2024", "Sivan's birthday", "Pizza, balloons and a cake with real candles.", [["birthday-2024-1.jpg", 825, 1100], ["birthday-2024-2.jpg", 825, 1100]]], ["escape-2024", "March 2024", "Escape room", "We got out. Mostly thanks to teamwork. Partly thanks to hints.", [["escape-2024-1.jpg", 825, 1100], ["escape-2024-2.jpg", 1100, 825]]], ["icrs-2023", "September 2023", "ICRS 2023", "Talks, posters and a whole lot of lab pride at the Israel Controlled Release Society conference.", [["icrs-2023-1.jpg", 733, 1100], ["icrs-2023-2.jpg", 825, 1100], ["icrs-2023-3.jpg", 825, 1100], ["icrs-2023-4.jpg", 825, 1100], ["icrs-2023-5.jpg", 1100, 733], ["icrs-2023-6.jpg", 1100, 825]]], ["picnic-2023", "June 2023", "Lab event in nature", "Sunset, a red-checked tablecloth and the whole crew, families included.", [["picnic-2023-1.jpg", 1100, 825], ["picnic-2023-2.jpg", 825, 1100], ["picnic-2023-3.jpg", 1100, 825], ["picnic-2023-4.jpg", 1100, 825]]], ["hanukkah-2023", "December 2022 – January 2023", "Lena's birthday and Hanukkah", "Custom lab-themed cookies, sufganiyot and a picnic on the lawn.", [["hanukkah-2023-1.jpg", 825, 1100], ["hanukkah-2023-2.jpg", 825, 1100], ["hanukkah-2023-3.jpg", 825, 1100], ["hanukkah-2023-4.jpg", 825, 1100]]], ["talpiot-2023", "January 2023", "Dinner at Talpiot Market", "Haifa's best market food, one long table.", [["talpiot-2023-1.jpg", 1100, 825], ["talpiot-2023-2.jpg", 825, 1100], ["talpiot-2023-3.jpg", 1100, 1100]]], ["labphotos-2023", "January 2023", "Lab coats on", "Our official lab photo shoot, and the bench where it all happens.", [["labphotos-2023-1.jpg", 1100, 825], ["labphotos-2023-2.jpg", 1100, 825], ["labphotos-2023-3.jpg", 1100, 825]]], ["yicrs-2022", "December 2022", "The 3rd Young ICRS meeting", "The young Israeli controlled release community, which the lab helped found, meets at Tel Aviv University.", [["yicrs-2022-1.jpg", 1100, 826], ["yicrs-2022-2.jpg", 826, 1100], ["yicrs-2022-3.jpg", 825, 1100], ["yicrs-2022-4.jpg", 1100, 825]]], ["cheme-2022", "November 2022", "National Chemical Engineering conference", "Posters, selfies and one very good conference dog.", [["cheme-2022-1.jpg", 826, 1100], ["cheme-2022-2.jpg", 825, 1100], ["cheme-2022-3.jpg", 825, 1100]]], ["lablife-2022", "September–October 2022", "Everyday lab life", "Teaching, a Halloween corridor and \"Research Methods: Halloween edition\".", [["lablife-2022-1.jpg", 495, 1100], ["lablife-2022-2.jpg", 825, 1100], ["lablife-2022-3.jpg", 825, 1100], ["lablife-2022-4.jpg", 1100, 825]]], ["lunch-2022", "August 2022", "Lab lunch", "Lunch on the lawn and a sweet surprise.", [["lunch-2022-1.jpg", 1100, 733], ["lunch-2022-2.jpg", 733, 1100], ["lunch-2022-3.jpg", 825, 1100]]], ["pizza-2022", "July 2022", "Pizza night", "Homemade pizzas and pastries, and everyone squeezed onto one couch.", [["pizza-2022-1.jpg", 825, 1100], ["pizza-2022-2.jpg", 825, 1100], ["pizza-2022-3.jpg", 825, 1100], ["pizza-2022-4.jpg", 825, 1100]]], ["finalprojects-2022", "June 2022", "Final projects day", "Our undergraduates present their projects on the lawn.", [["finalprojects-2022-1.jpg", 1100, 825], ["finalprojects-2022-2.jpg", 825, 1100], ["finalprojects-2022-3.jpg", 825, 1100], ["finalprojects-2022-4.jpg", 825, 1100]]], ["trip-2022", "May 2022", "Lab trip up north", "Orchards, views of the Galilee and a well-earned breakfast.", [["trip-2022-1.jpg", 1100, 823], ["trip-2022-2.jpg", 1100, 1100], ["trip-2022-3.jpg", 1100, 1100], ["trip-2022-4.jpg", 1100, 825], ["trip-2022-5.jpg", 1100, 825], ["trip-2022-6.jpg", 825, 1100]]], ["cheese-toasts", "Lab tradition", "The cheese toasts legacy", "Some lab traditions are scientific. This one is delicious.", [["cheese-toasts-1.jpg", 1100, 825], ["cheese-toasts-2.jpg", 825, 1100], ["cheese-toasts-3.jpg", 825, 1100], ["cheese-toasts-4.jpg", 825, 1100]]], ["newlab-2021", "October 2021", "Moving into the new lab", "Empty benches, first instruments and the first lab coffee.", [["newlab-2021-1.jpg", 1100, 1100], ["newlab-2021-2.jpg", 1100, 1100], ["newlab-2021-3.jpg", 1100, 825], ["newlab-2021-4.jpg", 1100, 825]]]],lcols=["#ff2d55", "#ff9500", "#e6b800", "#34c759", "#00a8e8", "#5856d6", "#ff2d92"];
+document.getElementById('albums').innerHTML=albums.map((a,i)=>`<section class="alb" id="al-${a[0]}" style="--c:${lcols[i%lcols.length]}" aria-labelledby="t-${a[0]}"><header><h3 id="t-${a[0]}">${esc(a[2])}</h3><span class="when">${esc(a[1])}</span></header><p>${esc(a[3])}</p><div class="ph-grid">${a[4].map((p,j)=>`<button type="button" data-a="${i}" data-j="${j}" aria-label="Open photo ${j+1} of ${a[4].length}: ${esc(a[2])}"><img src="img/life/${p[0]}" alt="${esc(a[2])}, photo ${j+1}" width="${p[1]}" height="${p[2]}" loading="lazy"></button>`).join('')}</div></section>`).join('');
+document.getElementById('ljump').innerHTML=albums.map((a,i)=>`<a href="#lab-life" data-go="al-${a[0]}" style="--c:${lcols[i%lcols.length]}">${esc(a[2])}</a>`).join('');
+document.getElementById('ljump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:still?'auto':'smooth'})});
+{const lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc');let cur=[0,0],opener=null;
+ const show=()=>{const a=albums[cur[0]],p=a[4][cur[1]];li.src='img/life/'+p[0];li.alt=a[2]+', photo '+(cur[1]+1);lc.textContent=`${a[2]} · ${a[1]} · ${cur[1]+1} / ${a[4].length}`};
+ const step=d=>{let [i,j]=cur;j+=d;if(j<0){i=(i-1+albums.length)%albums.length;j=albums[i][4].length-1}else if(j>=albums[i][4].length){i=(i+1)%albums.length;j=0}cur=[i,j];show()};
+ const close=()=>{lb.hidden=true;document.body.style.overflow='';opener&&opener.focus()};
+ document.getElementById('albums').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;opener=b;cur=[+b.dataset.a,+b.dataset.j];show();lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbx').focus()});
+ document.getElementById('lbx').addEventListener('click',close);document.getElementById('lbp').addEventListener('click',()=>step(-1));document.getElementById('lbn').addEventListener('click',()=>step(1));
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')];const k=f.indexOf(document.activeElement);if(e.shiftKey&&k<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&k===f.length-1){e.preventDefault();f[0].focus()}}});
+}
+
+/* accessibility bar (IS 5568 / WCAG 2.0 AA): text size, high contrast, inverted colours, link underline, stop animations */
+{const root=document.documentElement,b=document.getElementById('axb'),p=document.getElementById('axp'),mb=document.getElementById('motion');
+ const Z=[1,1.15,1.3,1.5,1.75];let st={fs:0,hc:false,inv:false,ul:false};
+ try{Object.assign(st,JSON.parse(localStorage.getItem('zl-a11y')||'{}'))}catch(e){}
+ const save=()=>{try{localStorage.setItem('zl-a11y',JSON.stringify(st))}catch(e){}};
+ const apply=()=>{document.body.style.zoom=Z[st.fs];root.classList.toggle('hc',st.hc);root.classList.toggle('inv',st.inv);root.classList.toggle('ul',st.ul);
+  for(const k of ['hc','inv','ul'])p.querySelector(`[data-ax="${k}"]`).setAttribute('aria-pressed',st[k]?'true':'false');
+  p.querySelector('[data-ax="mo"]').setAttribute('aria-pressed',root.classList.contains('paused')?'true':'false')};
+ b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o)p.querySelector('button').focus()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});
+ p.addEventListener('click',e=>{const t=e.target.closest('[data-ax]');if(!t)return;const k=t.dataset.ax;
+  if(k==='fs+')st.fs=Math.min(Z.length-1,st.fs+1);else if(k==='fs-')st.fs=Math.max(0,st.fs-1);else if(k==='fs0')st.fs=0;
+  else if(k==='mo'){mb.click()}
+  else if(k==='reset'){st={fs:0,hc:false,inv:false,ul:false};if(root.classList.contains('paused'))mb.click()}
+  else st[k]=!st[k];
+  if(k==='hc'&&st.hc)st.inv=false;if(k==='inv'&&st.inv)st.hc=false;
+  save();apply()});
+ mb.addEventListener('click',()=>setTimeout(apply,0));
+ apply();}
+/* inside a sandboxed preview frame, new-tab links are blocked: open them in place instead */
+if(window.top!==window){
+ const fix=()=>{for(const l of document.querySelectorAll('a[target="_blank"]')){l.removeAttribute('target');const al=l.getAttribute('aria-label');if(al)l.setAttribute('aria-label',al.replace(/ \(opens in a new tab\)/,''))}for(const x of document.querySelectorAll('a .sr'))if(/new tab/.test(x.textContent))x.remove()};
+ fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
+}
+/* routing */
+const pages={publications:'p-publications',patents:'p-patents',values:'p-values',outreach:'p-outreach',accessibility:'p-accessibility','lab-life':'p-lab-life'};
+const route=()=>{
+ const h=location.hash.slice(1),pg=pages[h]||'p-home';document.body.classList.toggle('on-life',pg==='p-lab-life');
+ for(const id of ['p-home','p-publications','p-patents','p-values','p-outreach','p-accessibility','p-lab-life'])document.getElementById(id).hidden=id!==pg;
+ for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+h);
+ if(pg!=='p-home'||!h||h==='home'){window.scrollTo(0,0);if(pg!=='p-home'&&route.ready){const t=document.querySelector('#'+pg+' h2');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}}
+ else{const el=document.getElementById(h);if(el)el.scrollIntoView()}
+};
+window.addEventListener('hashchange',()=>{route();window.__tag&&setTimeout(window.__tag,60)});route();route.ready=true;
+/* pause / play all motion (WCAG 2.2.2) */
+{const b=document.getElementById('motion'),root=document.documentElement;
+ const set=p=>{root.classList.toggle('paused',p);b.setAttribute('aria-pressed',p?'true':'false');b.textContent=p?'Play animations':'Pause animations';try{localStorage.setItem('zl-paused',p?'1':'0')}catch(e){}};
+ let init=false;try{init=localStorage.getItem('zl-paused')==='1'}catch(e){}
+ set(init);b.addEventListener('click',()=>set(!root.classList.contains('paused')));}
+}
+</script>
+</body>
+</html>
