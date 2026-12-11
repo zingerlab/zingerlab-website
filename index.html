@@ -526,7 +526,9 @@ html.ul a{text-decoration:underline!important;text-underline-offset:3px}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const news=[
- ['October 2026','Assaf Zinger promoted to Associate Professor','Prof. Zinger was promoted to Associate Professor in the Faculty of Chemical Engineering at the Technion.'],
+ ['December 2026','Talk for Technion Excellence Program students','On the fourth night of Hanukkah, Prof. Zinger shared the lab\'s research with students of the Technion Excellence Programs, discussing how new scientific approaches might one day improve cancer treatment and diagnostics. The talk was dedicated to the memory of Assaf Eltzur.'],
+ ['December 2026','Assaf Zinger promoted to Associate Professor with tenure','Prof. Zinger was promoted to Associate Professor with tenure in the Wolfson Faculty of Chemical Engineering at the Technion.'],
+ ['December 2026','Four design rules for biomimetic nanoparticles, presented in London','Prof. Zinger presented the lab\'s four design rules for biomimetic nanoparticles at the Formulation Conference of the Royal Society of Chemistry in London.'],
  ['2026','Nano Letters paper on biomimetic RNA delivery accepted','Anat Lyubin Haimov and colleagues show that co-assembling membrane proteins with lipid nanoparticles enables biomimetic RNA delivery with enhanced cell-dependent interactions.'],
  ['2026','ACS Nano: drug-free immunotherapy for triple-negative breast cancer','Ofri Vizenblit and colleagues report immunotherapeutic biomimetic nanoparticles that treat triple-negative breast cancer without a drug payload.'],
  ['2026','Sivan Arber completes her PhD','Congratulations to Sivan Arber, the lab\'s first Ph.D. graduate, whose work on selective membrane-protein enrichment was published in Small.'],
@@ -679,6 +681,7 @@ document.getElementById('patlist').innerHTML=pats.map((p,i)=>`<li><b class="n">$
 const vals=['To be human beings','To be fearless and curious','To be collaborative and generous with our time and resources','To pursue science that is excellent, rigorous and true','To have fun!'];
 document.getElementById('vallist').innerHTML=vals.map((v,i)=>`<div><b>${String(i+1).padStart(2,'0')}</b><h3>${esc(v)}</h3></div>`).join('');
 const outs=[
+ ['Science with purpose: a Hanukkah evening with Technion Excellence Program students','Prof. Zinger shared the lab\'s research with students of the Technion Excellence Programs, alongside Profs. Oren Salzman and Erez Karpas, and discussed how new scientific approaches might one day improve cancer treatment and diagnostics.','https://www.linkedin.com/posts/assaf-zinger-36060342_technion-excellenceprogram-cancerresearch-ugcPost-7535977049375723520-SBFb/'],
  ['Alpha: Future Scientists','Alpha is a Technion program for talented and gifted high-school students who have finished 9th grade. It integrates them into modern scientific research, exposes them to research at a high level, and gives them the tools to carry out independent research at an academic level.','https://excellence.technion.ac.il/en/'],
  ['First International Chemical Engineering Department Conference','Our Ph.D. student Si Naftaly was on the organizing committee of this conference, which brought leading young scientists from around the world to Israel.','https://chemeng.technion.ac.il/en/'],
  ['“Nano-Taxis” shuttle therapeutics to neurons','Prof. Assaf Zinger and Dr. Caroline Cvetkovic of the Center for Neuroregeneration at Houston Methodist Research Institute created a new way to deliver medicine to neurons in a targeted manner.','https://chemeng.technion.ac.il/en/'],
