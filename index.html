@@ -222,9 +222,13 @@ main:focus{outline:none}
 .grp .lab{font-size:12px;margin:0 0 8px}
 .grp ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
 .grp li{display:flex;flex-direction:column;gap:2px;font-weight:600;font-size:16px;line-height:1.3}
+.cbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1.5px solid #000;border-radius:999px;font-size:13px;font-weight:600;color:#000;text-decoration:none;transition:background .2s,color .2s}
+.cb:hover{background:#000;color:#fff}
+#pi-c .cbs{margin-top:4px}
 .grp li span{color:var(--mut);font-size:14px;font-weight:400}
 .ph-i{aspect-ratio:1;width:100%;border-radius:16px;object-fit:cover;background:var(--sky);margin-bottom:8px;display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--acc);letter-spacing:-.02em}
-.pi-img{width:100%;max-width:190px;aspect-ratio:1;border-radius:20px;object-fit:cover;margin-bottom:16px;display:block}
+.pi-img{width:100%;height:auto;max-width:190px;aspect-ratio:1;border-radius:20px;object-fit:cover;margin-bottom:16px;display:block}
 .pi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
 .pi p{margin:0 0 10px}
 .pi ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
@@ -246,7 +250,7 @@ main:focus{outline:none}
   <div class="tcard">
     <div class="thead"><h3>Zinger Lab</h3><span class="chip">TECHNION · HAIFA</span></div>
     <div class="pi">
-      <div><img class="pi-img" src="img/team/assaf-zinger.jpg" alt="Prof. Assaf Zinger" width="480" height="480"><p class="lab" style="font-size:12px;margin:0 0 8px">Principal investigator</p><h3>Prof. Assaf Zinger</h3><p class="mut">Associate Professor, Faculty of Chemical Engineering. Head of the Bioinspired Nanoengineering and Translational Therapeutics Laboratory.</p></div>
+      <div><img class="pi-img" src="img/team/assaf-zinger.jpg" alt="Prof. Assaf Zinger" width="480" height="480"><p class="lab" style="font-size:12px;margin:0 0 8px">Principal investigator</p><h3>Prof. Assaf Zinger</h3><p class="mut">Associate Professor, Faculty of Chemical Engineering. Head of the Bioinspired Nanoengineering and Translational Therapeutics Laboratory.</p><div id="pi-c"></div></div>
       <div>
         <p>B.Sc. in Biomedical Engineering (2013), and M.Sc. (2016) and Ph.D. (2018) in Chemical Engineering at the Technion with Prof. Avi Schroeder. Postdoctoral fellow at Houston Methodist with Prof. Ennio Tasciotti (2018–2021), where he remains an adjunct faculty member. Independent investigator at the Technion since 2021 and Associate Professor since 2026.</p>
         <ul><li>BSF Bergmann Memorial Research Award, 2026</li><li>CRS Young Investigator Award, 2025</li><li>Rita Levi-Montalcini Award, 2025</li><li>Fellow of the Royal Society of Chemistry, 2024</li><li>Alon Fellowship and Global Young Academy, 2022</li></ul>
@@ -558,16 +562,27 @@ const principles=[
 ];
 document.getElementById('principles').innerHTML=principles.map(p=>`<div class="card${p[2]?' wide':''}"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
 
-const PH=['devorah-cahn','niv-skrabyanskis','hila-elbaz','lipaz-glam','noa-eden','alva-lafer','anat-lyubin','eden-pichotto','ilana-elizarov','lilach-caspi','ofri-vizenblit','rawan-mahajne','roni-baron','shir-erez','si-naftaly','sivan-arber','sivan-barash','tamar-gross-lev'];
+const PH=['zohar-zlotnik','devorah-cahn','niv-skrabyanskis','hila-elbaz','lipaz-glam','noa-eden','alva-lafer','anat-lyubin','eden-pichotto','ilana-elizarov','lilach-caspi','ofri-vizenblit','rawan-mahajne','roni-baron','shir-erez','si-naftaly','sivan-arber','sivan-barash','tamar-gross-lev'];
 const slug=n=>n.replace(/^Dr\. /,'').toLowerCase().replace(/[^a-z]+/g,'-').replace(/-+$/,'');
 const ini=n=>n.replace(/^Dr\. /,'').split(/[\s-]+/).map(w=>w[0]).slice(0,2).join('');
+const contacts={
+ 'assaf-zinger':{email:'assafzinger@technion.ac.il',linkedin:''}
+ /* 'first-last':{email:'name@campus.technion.ac.il',linkedin:'https://www.linkedin.com/in/…'} */
+};
+const ICO_MAIL='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const ICO_IN='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>';
+const cbtns=(name,k)=>{const c=contacts[k]||{};let h='';
+ if(c.email)h+=`<a class="cb" href="mailto:${esc(c.email)}" aria-label="Email ${esc(name)}: ${esc(c.email)}" title="${esc(c.email)}">${ICO_MAIL}<span>Email</span></a>`;
+ if(c.linkedin)h+=`<a class="cb" href="${esc(c.linkedin)}" target="_blank" rel="noopener" aria-label="${esc(name)} on LinkedIn (opens in a new tab)">${ICO_IN}<span>LinkedIn</span></a>`;
+ return h?`<span class="cbs">${h}</span>`:''};
 const pic=m=>{const k=m[2]||slug(m[0]);return PH.includes(k)?`<img class="ph-i" src="img/team/${k}.jpg" alt="${esc(m[0])}" loading="lazy" width="240" height="240">`:`<div class="ph-i" aria-hidden="true">${esc(ini(m[0]))}</div>`};
-const grp=(t,l)=>`<div class="grp"><p class="lab">${esc(t)}</p><ul>${l.map(m=>`<li>${pic(m)}${esc(m[0])}<span>${esc(m[1]||'')}</span></li>`).join('')}</ul></div>`;
+const grp=(t,l)=>`<div class="grp"><p class="lab">${esc(t)}</p><ul>${l.map(m=>`<li>${pic(m)}${esc(m[0])}<span>${esc(m[1]||'')}</span>${cbtns(m[0],m[2]||slug(m[0]))}</li>`).join('')}</ul></div>`;
+{const pc=document.getElementById('pi-c');if(pc)pc.innerHTML=cbtns('Prof. Assaf Zinger','assaf-zinger');}
 document.getElementById('teamlist').innerHTML=[
  grp('Research associate and lab manager',[['Dr. Tamar Gross-Lev','Research Associate'],['Lilach Caspi','Lab Manager','lilach-caspi']]),
  grp('Postdoctoral fellows',[['Dr. Devorah Cahn','Fulbright, Zuckerman and Azrieli scholar']]),
  grp('Ph.D. students',[['Si Naftaly-Kiros','','si-naftaly'],['Rawan Mahajne','','rawan-mahajne'],['Ofri Vizenblit','direct Ph.D.'],['Ilana Elizarov'],['Alva Lafer'],['Anat Lyubin'],['Noa Eden'],['Eden Pichotto','direct Ph.D.'],['Niv Skrabyanskis']]),
- grp('M.Sc. students',[['Hila Elbaz'],['Lipaz Glam'],['Yael Minkov']])
+ grp('M.Sc. students',[['Hila Elbaz'],['Lipaz Glam'],['Yael Minkov'],['Zohar Zlotnik']])
 ].join('');
 document.getElementById('alumni').innerHTML=[
  grp('Former Ph.D. students',[['Sivan Arber','2021–2026']]),
