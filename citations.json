@@ -1,0 +1,154 @@
+{
+ "updated": "2026-12-11",
+ "source": "OpenAlex",
+ "papers": {
+  "Breastfeeding Enables Systemic Transfer of Functional Maternal Immune Cells to Neonates": {
+   "cites": 0,
+   "doi": "10.64898/2026.11.17.767284"
+  },
+  "Drug-free Immunotherapeutic Biomimetic Nanoparticles for Treating Triple-Negative Breast Cancer": {
+   "cites": 7,
+   "doi": "10.1021/acsnano.5c18774"
+  },
+  "Selective Membrane Protein Enrichment Enables Defined Biomimetic Nanoparticles for Endothelial Targeting": {
+   "cites": 10,
+   "doi": "10.1002/smll.202513548"
+  },
+  "An injectable kappa-carrageenan/konjac-glucomannan microgel platform for localized and controlled release of doxorubicin-loaded biomimetic nanoparticles": {
+   "cites": 1,
+   "doi": "10.1016/j.carbpol.2026.125786"
+  },
+  "Extracellular vesicles from stem cells rescue cellular phenotypes and behavioral deficits in SHANK3-associated ASD neuronal and mouse models": {
+   "cites": 14,
+   "doi": "10.1038/s41419-026-08474-x"
+  },
+  "Designing nanomedicine to overcome therapeutic challenges in pregnancy": {
+   "cites": 0,
+   "doi": "10.1038/s44222-025-00390-7"
+  },
+  "Engineering Biomimetic Nanoparticle Performance Through Fabrication Method Selection: Turbulent Jet Mixing, Microfluidics, and Extrusion": {
+   "cites": 14,
+   "doi": "10.1002/smtd.202501770"
+  },
+  "Harnessing the Potential of Human Breast Milk to Boost Intestinal Permeability for Nanoparticles and Macromolecules": {
+   "cites": 8,
+   "doi": "10.1016/j.jconrel.2025.01.049"
+  },
+  "Synergistic Kappa-Carrageenan/Konjac-Glucomannan Hydrogels for the Tunable and Controlled Release of Biomimetic Nanoparticles": {
+   "cites": 11,
+   "doi": "10.1016/j.ijbiomac.2025.141461"
+  },
+  "Exploring the impact of commonly used ionizable and pegylated lipids on mRNA-LNPs: A combined in vitro and preclinical perspective": {
+   "cites": 88,
+   "doi": "10.1016/j.jconrel.2024.11.010"
+  },
+  "Sex dependent improvement in traumatic brain injury outcomes after liposomal delivery of dexamethasone in mice": {
+   "cites": 19,
+   "doi": "10.1002/btm2.10647"
+  },
+  "Harnessing RNA technology to advance therapeutic vaccine antigens against Chagas disease": {
+   "cites": 25,
+   "doi": "10.1021/acsami.3c18830"
+  },
+  "Unleashing the potential of cell biomimetic nanoparticles: Strategies and challenges in their design and fabrication for therapeutic applications": {
+   "cites": 39,
+   "doi": "10.1016/j.jconrel.2023.04.040"
+  },
+  "Speak up! But how?": {
+   "cites": 0,
+   "doi": "10.1038/s44222-023-00121-w"
+  },
+  "Artificially intelligent nanoarray detects various cancers by liquid biopsy of volatile markers": {
+   "cites": 31,
+   "doi": "10.1002/adhm.202200356"
+  },
+  "Nanoparticles accumulate in the female reproductive system during ovulation affecting cancer treatment and fertility": {
+   "cites": 60,
+   "doi": "10.1021/acsnano.1c07237"
+  },
+  "Humanized Biomimetic Nanovesicles for Neuron Targeting": {
+   "cites": 39,
+   "doi": "10.1002/advs.202101437"
+  },
+  "Biomimetic nanoparticles as a theranostic tool for traumatic brain injury": {
+   "cites": 78,
+   "doi": "10.1002/adfm.202100722"
+  },
+  "Enhancing inflammation targeting using tunable leukocyte-based biomimetic nanoparticles": {
+   "cites": 93,
+   "doi": "10.1021/acsnano.0c05792"
+  },
+  "Biomimetic nano drug delivery carriers for treating cardiovascular diseases": {
+   "cites": 37,
+   "doi": "10.1016/j.nano.2021.102360"
+  },
+  "Bioinspired extracellular vesicles: lessons learned from nature for biomedicine and bioengineering": {
+   "cites": 31,
+   "doi": "10.3390/nano10112172"
+  },
+  "Loss of p53 drives neuron reprogramming in head and neck cancer": {
+   "cites": 505,
+   "doi": "10.1038/s41586-020-1996-3"
+  },
+  "Rapamycin-loaded biomimetic nanoparticles reverse vascular inflammation": {
+   "cites": 190,
+   "doi": "10.1161/circresaha.119.315185"
+  },
+  "Reproducible and Characterized Method for Ponatinib Encapsulation into Biomimetic Lipid Nanoparticles as a Platform for Multi-Tyrosine Kinase-Targeted Therapy": {
+   "cites": 28,
+   "doi": "10.1021/acsabm.0c00685"
+  },
+  "Intravital imaging of vascular anomalies and extracellular matrix remodeling in orthotopic pancreatic tumors": {
+   "cites": 20,
+   "doi": "10.1002/ijc.32759"
+  },
+  "Leukocyte-mimicking nanovesicles for effective doxorubicin delivery to treat breast cancer and melanoma": {
+   "cites": 101,
+   "doi": "10.1039/c9bm01766f"
+  },
+  "Collagenase nanoparticles enhance the penetration of drugs into pancreatic tumors": {
+   "cites": 343,
+   "doi": "10.1021/acsnano.9b02395"
+  },
+  "Macrophage-derived nanovesicles exert intrinsic anti-inflammatory properties and prolong survival in sepsis through a direct interaction with macrophages": {
+   "cites": 64,
+   "doi": "10.1039/c9nr04253a"
+  },
+  "Tailoring the lipid composition of nanoparticles modulates their cellular uptake and affects the viability of triple negative breast cancer cells": {
+   "cites": 122,
+   "doi": "10.1016/j.jconrel.2019.06.025"
+  },
+  "Sodium bicarbonate nanoparticles modulate the tumor pH and enhance the cellular uptake of doxorubicin": {
+   "cites": 101,
+   "doi": "10.1016/j.jconrel.2019.01.004"
+  },
+  "Proteolytic nanoparticles replace a surgical blade by controllably remodeling the oral connective tissue": {
+   "cites": 27,
+   "doi": "10.1021/acsnano.7b07983"
+  },
+  "Therapeutic nanoparticles penetrate leaves and deliver nutrients to agricultural crops": {
+   "cites": 245,
+   "doi": "10.1038/s41598-018-25197-y"
+  },
+  "Synthetic cells synthesize therapeutic proteins inside tumors": {
+   "cites": 166,
+   "doi": "10.1002/adhm.201701163"
+  },
+  "Nanoparticles target early-stage breast cancer metastasis in vivo": {
+   "cites": 45,
+   "doi": "10.1088/1361-6528/aa8a3d"
+  },
+  "Melanoma miRNA trafficking controls tumour primary niche formation": {
+   "cites": 229,
+   "doi": "10.1038/ncb3399"
+  },
+  "Theranostic barcoded nanoparticles for personalized cancer medicine": {
+   "cites": 156,
+   "doi": "10.1038/ncomms13325"
+  },
+  "The Evolution of Tumor-Targeted Drug Delivery: From the EPR Effect to Nanoswimmers": {
+   "cites": 10,
+   "doi": "10.1002/ijch.201300061"
+  }
+ }
+}
