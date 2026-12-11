@@ -58,7 +58,8 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 .news article h3{transition:transform .3s}.news article:hover h3{transform:translateX(6px)}
 
 /* round two: progress bar, counters, parallax, drawn icons, marquee, slow zoom */
-#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:#000;transform-origin:left;transform:scaleX(0);z-index:20}
+#prog{position:fixed;top:0;left:0;height:20px;width:100%;background:#000;color:#fff;clip-path:inset(0 100% 0 0);z-index:20;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;font:600 clamp(9px,2.6vw,12.5px)/1 Inter,system-ui,sans-serif;letter-spacing:.02em}
+#prog q{font-style:italic}#prog a{color:#fff;text-decoration:underline;text-underline-offset:2px;margin-left:.5em}#prog a:hover{opacity:.8}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-bottom:1px solid var(--line)}
 .stats div{padding:28px 12px 30px 0}
 .stats b{display:block;font-size:clamp(32px,4.2vw,56px);white-space:nowrap;font-weight:900;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
@@ -106,7 +107,7 @@ body.on-life #buddy{display:none}
 
 <style>
 header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:14px;border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:24px 14px;border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.06em;font-size:16px}
 .tech{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;padding-left:18px;border-left:1px solid #cfcfcf;text-decoration:none;line-height:1.15}
 .tech span{font-weight:800;font-size:17px;letter-spacing:.02em}
@@ -134,7 +135,7 @@ main:focus{outline:none}
 .motion:hover{background:#000;color:#fff}
 @media(max-width:640px){nav{width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none;padding:10px 7px}}
 </style>
-<div id="prog" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"><q>Somewhere, something incredible is waiting to be known</q><span>&nbsp;–<a tabindex="-1" href="https://www.google.com/search?kgmid=%2Fm%2F01zwy&amp;q=there+is+something+great+that+needs+to+be+discovered+carl+sagan" target="_blank" rel="noopener">Carl Sagan</a></span></div>
 <a id="buddy" href="#lab-life" aria-label="Lab life: photos from our fun lab activities"><img src="img/chameleon.png" alt="" width="451" height="466"><span class="bub" aria-hidden="true">Click me! Lab life</span></a>
 <header><div class="wrap bar">
   <a class="logo" href="#home" aria-label="The Zinger Lab, home"><img class="lg-l" src="img/logo.png" alt="The Zinger Lab, Inspired by Nature" width="618" height="240"><img class="lg-d" src="img/logo-dark.png" alt="" width="618" height="240"></a><a class="tech" href="https://www.technion.ac.il/en/" target="_blank" rel="noopener" aria-label="Technion – Israel Institute of Technology (opens in a new tab)"><img src="img/technion.png" alt="Technion – Israel Institute of Technology" width="192" height="192"><span class="tt"><span>Technion</span><small>Israel Institute of Technology</small></span></a>
@@ -750,7 +751,7 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 {const fd=document.querySelector('.mq .fund');if(fd&&!still)fd.innerHTML+=fd.innerHTML.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');}
 if(!still){
  const pg=document.getElementById('prog');
- addEventListener('scroll',()=>{const h=document.documentElement;pg.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`},{passive:true});
+ addEventListener('scroll',()=>{const h=document.documentElement;pg.style.clipPath=`inset(0 ${(100-100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)).toFixed(2)}% 0 0)`},{passive:true});
  const fieldEl=document.querySelector('.field'),vg=document.getElementById('vg'),wp=document.querySelector('.wavesp');
  fieldEl.addEventListener('pointermove',e=>{const r=fieldEl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;vg.style.transform=`translate(${x*-28}px,${y*-18}px)`;wp.style.transform=`translate(${x*12}px,${y*8}px)`});
  fieldEl.addEventListener('pointerleave',()=>{vg.style.transform='';wp.style.transform=''});
