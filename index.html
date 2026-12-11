@@ -318,13 +318,22 @@ main:focus{outline:none}
 .refs u{text-decoration-thickness:1px;text-underline-offset:3px}
 .refs .tg{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
 @media(max-width:560px){.refs li{grid-template-columns:44px minmax(0,1fr);gap:10px}.refs b.n{font-size:19px}}
+.yrs{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0}
+.yrs button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#000;cursor:pointer;transition:background .2s,color .2s}
+.yrs button:hover,.yrs button:focus-visible{background:#000;color:#fff}
+.yrg{margin-top:34px;scroll-margin-top:90px}
+.yrh{display:flex;align-items:baseline;gap:14px;margin:0;padding:0 0 10px;font-size:34px;font-weight:800;letter-spacing:-.03em;border-bottom:2px solid #000}
+.yrh span{font-size:13px;font-weight:600;letter-spacing:0;color:#555}
+.yrg .refs{margin-top:0;border-top:0}
+.cvgrid{margin-top:24px}
 </style>
 <section class="page" id="p-publications" hidden><div class="wrap ph">
   <svg class="bgw wv" aria-hidden="true" viewBox="0 0 1100 520" preserveAspectRatio="xMidYMin slice"></svg>
   <div class="crumb"><a href="#home" class="lab">← Home</a><span class="lab">Publications</span></div>
   <h2>Publications.</h2>
   <div class="tools" role="group" aria-label="Filter publications by type"><span class="legend" title="Corresponding or co-corresponding author">† Corresponding author</span><button class="f" data-t="" aria-pressed="true">All</button><button class="f" data-t="a" aria-pressed="false">Articles</button><button class="f" data-t="r" aria-pressed="false">Reviews</button><button class="f" data-t="p" aria-pressed="false">Preprints</button><button class="f" data-t="c" aria-pressed="false" id="fcov" hidden>Covers</button></div>
-  <ol class="refs" id="publist"></ol>
+  <nav class="yrs" id="yrnav" aria-label="Jump to year"></nav>
+  <div id="publist"></div>
 </div></section>
 
 <section class="page" id="p-patents" hidden><div class="wrap ph">
@@ -661,9 +670,13 @@ const artURL=p=>{const l=linkOf(p);if(l.doi)return 'https://doi.org/'+l.doi;if(/
  return notPubMed.some(k=>p[1].startsWith(k))?'https://scholar.google.com/scholar?q='+encodeURIComponent(words):'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(words)};
 let filt='';
 const drawPubs=()=>{
- if(filt==='c'){const C=pubs.filter(p=>coverOf(p));document.getElementById('publist').innerHTML=`<li style="display:block;border:0"><div class="cvgrid">${C.map(p=>`<figure><img src="img/covers/${esc(coverOf(p))}" alt="Cover of ${esc(p[2])}, ${p[3]}, featuring our paper" loading="lazy"><figcaption><b>${esc(p[2])}, ${p[3]}</b>${esc(p[1])}</figcaption></figure>`).join('')}</div></li>`;return}
+ if(filt==='c'){const C=pubs.filter(p=>coverOf(p));document.getElementById('yrnav').innerHTML='';document.getElementById('publist').innerHTML=`<div class="cvgrid">${C.map(p=>`<figure><img src="img/covers/${esc(coverOf(p))}" alt="Cover of ${esc(p[2])}, ${p[3]}, featuring our paper" loading="lazy"><figcaption><b>${esc(p[2])}, ${p[3]}</b>${esc(p[1])}</figcaption></figure>`).join('')}</div>`;return}
  const L=pubs.map((p,i)=>[p,pubs.length-i]).filter(x=>!filt||x[0][5]===filt);
- document.getElementById('publist').innerHTML=L.map(([p,n])=>{const cv=coverOf(p);return `<li${cv?' class="hc"':''}><b class="n">${n}</b><p>${fmtA(p[0],p[6])}. “${esc(p[1])}”. <u>${esc(p[2])}</u>, <b>${p[3]}</b>${p[4]?', '+esc(p[4]):''}${typeName[p[5]]?`<span class="tg">${typeName[p[5]]}</span>`:''}${cv?'<span class="tg">Cover</span>':''}<span class="pl">${artURL(p)?`<a href="${artURL(p)}" target="_blank" rel="noopener" aria-label="Article: ${esc(p[1])} (opens in a new tab)">Article <span aria-hidden="true">↗</span></a>`:'<span class="soon">In press</span>'}${linkOf(p).pdf?`<a href="pdfs/${esc(linkOf(p).pdf)}" target="_blank" rel="noopener" aria-label="PDF: ${esc(p[1])} (opens in a new tab)">PDF <span aria-hidden="true">↓</span></a>`:''}</span></p>${cv?`<img class="cv" src="img/covers/${esc(cv)}" alt="Journal cover featuring this paper" loading="lazy">`:''}</li>`}).join('');
+ const row=([p,n])=>{const cv=coverOf(p);return `<li${cv?' class="hc"':''}><b class="n">${n}</b><p>${fmtA(p[0],p[6])}. “${esc(p[1])}”. <u>${esc(p[2])}</u>, <b>${p[3]}</b>${p[4]?', '+esc(p[4]):''}${typeName[p[5]]?`<span class="tg">${typeName[p[5]]}</span>`:''}${cv?'<span class="tg">Cover</span>':''}<span class="pl">${artURL(p)?`<a href="${artURL(p)}" target="_blank" rel="noopener" aria-label="Article: ${esc(p[1])} (opens in a new tab)">Article <span aria-hidden="true">↗</span></a>`:'<span class="soon">In press</span>'}${linkOf(p).pdf?`<a href="pdfs/${esc(linkOf(p).pdf)}" target="_blank" rel="noopener" aria-label="PDF: ${esc(p[1])} (opens in a new tab)">PDF <span aria-hidden="true">↓</span></a>`:''}</span></p>${cv?`<img class="cv" src="img/covers/${esc(cv)}" alt="Journal cover featuring this paper" loading="lazy">`:''}</li>`};
+ const yrs=[...new Set(L.map(x=>x[0][3]))].sort((a,b)=>b-a);
+ document.getElementById('yrnav').innerHTML=yrs.map(y=>`<button type="button" data-y="${y}">${y}</button>`).join('');
+ document.getElementById('publist').innerHTML=yrs.map(y=>{const G=L.filter(x=>x[0][3]===y);return `<section class="yrg" id="y-${y}" aria-labelledby="yh-${y}"><h3 class="yrh" id="yh-${y}">${y}<span>${G.length} ${G.length===1?'publication':'publications'}</span></h3><ol class="refs">${G.map(row).join('')}</ol></section>`}).join('');
+ for(const b of document.querySelectorAll('#yrnav button'))b.addEventListener('click',()=>{const t=document.getElementById('y-'+b.dataset.y);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('paused')?'auto':'smooth'});const h=t.querySelector('h3');h.tabIndex=-1;h.focus({preventScroll:true})});
 };
 for(const b of document.querySelectorAll('.f'))b.addEventListener('click',()=>{filt=b.dataset.t;for(const o of document.querySelectorAll('.f'))o.setAttribute('aria-pressed',o===b?'true':'false');drawPubs();window.__tag&&setTimeout(window.__tag,30)});
 drawPubs();
