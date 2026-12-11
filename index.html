@@ -324,6 +324,8 @@ main:focus{outline:none}
 .yrg{margin-top:34px;scroll-margin-top:90px}
 .yrh{display:flex;align-items:baseline;gap:14px;margin:0;padding:0 0 10px;font-size:34px;font-weight:800;letter-spacing:-.03em;border-bottom:2px solid #000}
 .yrh span{font-size:13px;font-weight:600;letter-spacing:0;color:#555}
+.yrh span.yc{padding-left:14px;border-left:1px solid var(--line)}
+.citnote{margin:28px 0 0;font-size:13px;color:#555}
 .yrg .refs{margin-top:0;border-top:0}
 .cvgrid{margin-top:24px}
 </style>
@@ -334,6 +336,7 @@ main:focus{outline:none}
   <div class="tools" role="group" aria-label="Filter publications by type"><span class="legend" title="Corresponding or co-corresponding author">† Corresponding author</span><button class="f" data-t="" aria-pressed="true">All</button><button class="f" data-t="a" aria-pressed="false">Articles</button><button class="f" data-t="r" aria-pressed="false">Reviews</button><button class="f" data-t="p" aria-pressed="false">Preprints</button><button class="f" data-t="c" aria-pressed="false" id="fcov" hidden>Covers</button></div>
   <nav class="yrs" id="yrnav" aria-label="Jump to year"></nav>
   <div id="publist"></div>
+  <p class="citnote" id="citnote" hidden></p>
 </div></section>
 
 <section class="page" id="p-patents" hidden><div class="wrap ph">
@@ -665,7 +668,9 @@ if(Object.keys(covers).length)document.getElementById('fcov').hidden=false;
 const links={};
 const notPubMed=['Breastfeeding Enables','The Evolution of Tumor-Targeted','Speak up!'];
 const linkOf=p=>{for(const k in links)if(p[1].toLowerCase().startsWith(k.toLowerCase()))return links[k];return {}};
-const artURL=p=>{const l=linkOf(p);if(l.doi)return 'https://doi.org/'+l.doi;if(/accepted|in press/i.test(p[4]))return '';
+let CIT=null;
+const citOf=p=>CIT&&CIT.papers&&CIT.papers[p[1]];
+const artURL=p=>{const l=linkOf(p);const d=l.doi||(citOf(p)||{}).doi;if(d)return 'https://doi.org/'+d;if(/accepted|in press/i.test(p[4]))return '';
  const words=p[1].replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
  return notPubMed.some(k=>p[1].startsWith(k))?'https://scholar.google.com/scholar?q='+encodeURIComponent(words):'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(words)};
 let filt='';
@@ -675,11 +680,12 @@ const drawPubs=()=>{
  const row=([p,n])=>{const cv=coverOf(p);return `<li${cv?' class="hc"':''}><b class="n">${n}</b><p>${fmtA(p[0],p[6])}. “${esc(p[1])}”. <u>${esc(p[2])}</u>, <b>${p[3]}</b>${p[4]?', '+esc(p[4]):''}${typeName[p[5]]?`<span class="tg">${typeName[p[5]]}</span>`:''}${cv?'<span class="tg">Cover</span>':''}<span class="pl">${artURL(p)?`<a href="${artURL(p)}" target="_blank" rel="noopener" aria-label="Article: ${esc(p[1])} (opens in a new tab)">Article <span aria-hidden="true">↗</span></a>`:'<span class="soon">In press</span>'}${linkOf(p).pdf?`<a href="pdfs/${esc(linkOf(p).pdf)}" target="_blank" rel="noopener" aria-label="PDF: ${esc(p[1])} (opens in a new tab)">PDF <span aria-hidden="true">↓</span></a>`:''}</span></p>${cv?`<img class="cv" src="img/covers/${esc(cv)}" alt="Journal cover featuring this paper" loading="lazy">`:''}</li>`};
  const yrs=[...new Set(L.map(x=>x[0][3]))].sort((a,b)=>b-a);
  document.getElementById('yrnav').innerHTML=yrs.map(y=>`<button type="button" data-y="${y}">${y}</button>`).join('');
- document.getElementById('publist').innerHTML=yrs.map(y=>{const G=L.filter(x=>x[0][3]===y);return `<section class="yrg" id="y-${y}" aria-labelledby="yh-${y}"><h3 class="yrh" id="yh-${y}">${y}<span>${G.length} ${G.length===1?'publication':'publications'}</span></h3><ol class="refs">${G.map(row).join('')}</ol></section>`}).join('');
+ document.getElementById('publist').innerHTML=yrs.map(y=>{const G=L.filter(x=>x[0][3]===y);const C=CIT?G.reduce((s,x)=>s+((citOf(x[0])||{}).cites||0),0):null;return `<section class="yrg" id="y-${y}" aria-labelledby="yh-${y}"><h3 class="yrh" id="yh-${y}">${y}<span>${G.length} ${G.length===1?'publication':'publications'}</span>${C!==null?`<span class="yc">${C.toLocaleString('en-US')} ${C===1?'citation':'citations'}</span>`:''}</h3><ol class="refs">${G.map(row).join('')}</ol></section>`}).join('');
  for(const b of document.querySelectorAll('#yrnav button'))b.addEventListener('click',()=>{const t=document.getElementById('y-'+b.dataset.y);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('paused')?'auto':'smooth'});const h=t.querySelector('h3');h.tabIndex=-1;h.focus({preventScroll:true})});
 };
 for(const b of document.querySelectorAll('.f'))b.addEventListener('click',()=>{filt=b.dataset.t;for(const o of document.querySelectorAll('.f'))o.setAttribute('aria-pressed',o===b?'true':'false');drawPubs();window.__tag&&setTimeout(window.__tag,30)});
 drawPubs();
+fetch('citations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.papers){CIT=j;drawPubs();const u=document.getElementById('citnote');if(u&&j.updated){u.textContent='Citation counts from OpenAlex, updated weekly (last update '+new Date(j.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+').';u.hidden=false}}}).catch(()=>{});
 
 const pats=[
  ['Zinger A, Arber-Raviv S, Barash-Sahar S, Liubin-Haimov A','Membrane protein-functionalized lipid nanoparticles and delivery methods','US Provisional Patent Application 64/204,523','2026'],
