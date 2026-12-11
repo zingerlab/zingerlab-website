@@ -382,7 +382,7 @@ main:focus{outline:none}
     <li><b>04</b>A commitment to at least two days of volunteering every year.</li>
   </ul>
   <h3 class="sub2">Our training philosophy.</h3>
-  <p class="intro">Project decisions are made together by each trainee and Prof. Zinger. Every trainee is also a mentor, and trainees work in small focus groups that encourage brainstorming and data sharing. Lilach Caspi and Dr. Tamar Gross-Lev provide additional mentorship, bringing more than 26 years of research and science-coaching experience to the team.</p>
+  <p class="intro">Project decisions are made together by each trainee and Prof. Zinger. Every trainee is also a mentor, and trainees work in small focus groups that encourage brainstorming and data sharing. Lilac Haimovich-Caspi and Dr. Tamar Gross-Lev provide additional mentorship, bringing more than 26 years of research and science-coaching experience to the team.</p>
   <div class="tri">
     <div class="card"><p class="lab">01</p><h3>Undergraduates</h3><p>Undergraduates are hosted for an introduction to the scientific process and a chance to work on a current research question, mentored one-to-one by a graduate student or by Mrs. <a href="https://www.linkedin.com/in/lilac-caspi-3604756/" target="_blank" rel="noopener">Lilac (Haimovich) Caspi<span class="sr"> (LinkedIn, opens in a new tab)</span></a>, Dr. Tamar Gross-Lev and Associate Prof. Zinger.</p><p>They commit to a consistent schedule for a defined period, take part in basic lab tasks, and over time learn to work increasingly independently.</p></div>
     <div class="card"><p class="lab">02</p><h3>M.Sc.</h3><p>The M.Sc. focuses on learning to identify relevant scientific questions, conducting a critical literature survey, and training on a range of scientific protocols and instruments.</p><p>Students also sharpen their oral and written communication.</p></div>
@@ -566,9 +566,19 @@ const PH=['zohar-zlotnik','devorah-cahn','niv-skrabyanskis','hila-elbaz','lipaz-
 const slug=n=>n.replace(/^Dr\. /,'').toLowerCase().replace(/[^a-z]+/g,'-').replace(/-+$/,'');
 const ini=n=>n.replace(/^Dr\. /,'').split(/[\s-]+/).map(w=>w[0]).slice(0,2).join('');
 const contacts={
- 'assaf-zinger':{email:'assafzinger@technion.ac.il',linkedin:''},
- 'lilach-caspi':{email:'',linkedin:'https://www.linkedin.com/in/lilac-caspi-3604756/'}
- /* 'first-last':{email:'name@campus.technion.ac.il',linkedin:'https://www.linkedin.com/in/…'} */
+ 'assaf-zinger':{email:'assafzinger@technion.ac.il',linkedin:'https://il.linkedin.com/in/assaf-zinger-36060342'},
+ 'lilach-caspi':{email:'azlabmanager@technion.ac.il',linkedin:'https://il.linkedin.com/in/lilac-caspi-3604756'},
+ 'tamar-gross-lev':{email:'gtamar@technion.ac.il',linkedin:'https://il.linkedin.com/in/tamar-gross-lev-48225b236'},
+ 'si-naftaly':{email:'si.naftaly@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/si-naftaly'},
+ 'sivan-arber':{email:'sivana@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/sivan-arber-raviv'},
+ 'rawan-mahajne':{email:'Rawan.mhajne@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/rawan-mhajne-725b22268'},
+ 'ofri-vizenblit':{email:'ofri.viz@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/ofri-vizenblit'},
+ 'ilana-elizarov':{email:'ilana.eli@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/ilana-elizarov-94b923232'},
+ 'alva-lafer':{email:'',linkedin:'https://il.linkedin.com/in/alva-lafer-588bb721a'},
+ 'anat-lyubin':{email:'slyuanat@campus.technion.ac.il',linkedin:''},
+ 'eden-pichotto':{email:'eden14497@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/eden-pichotto-37316623b'},
+ 'hila-elbaz':{email:'hilaelbaz@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/hila-elbaz-assor'},
+ 'lipaz-glam':{email:'lipazdavid@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/lipaz-glam-331260249'}
 };
 const ICO_MAIL='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const ICO_IN='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>';
@@ -580,14 +590,14 @@ const pic=m=>{const k=m[2]||slug(m[0]);return PH.includes(k)?`<img class="ph-i" 
 const grp=(t,l)=>`<div class="grp"><p class="lab">${esc(t)}</p><ul>${l.map(m=>`<li>${pic(m)}${esc(m[0])}<span>${esc(m[1]||'')}</span>${cbtns(m[0],m[2]||slug(m[0]))}</li>`).join('')}</ul></div>`;
 {const pc=document.getElementById('pi-c');if(pc)pc.innerHTML=cbtns('Prof. Assaf Zinger','assaf-zinger');}
 document.getElementById('teamlist').innerHTML=[
- grp('Research associate and lab manager',[['Dr. Tamar Gross-Lev','Research Associate'],['Lilach Caspi','Lab Manager','lilach-caspi']]),
+ grp('Research associate and lab manager',[['Dr. Tamar Gross-Lev','Research Associate','tamar-gross-lev'],['Lilac Haimovich-Caspi','Lab Manager','lilach-caspi']]),
  grp('Postdoctoral fellows',[['Dr. Devorah Cahn','Fulbright, Zuckerman and Azrieli scholar']]),
- grp('Ph.D. students',[['Si Naftaly-Kiros','','si-naftaly'],['Rawan Mahajne','','rawan-mahajne'],['Ofri Vizenblit','direct Ph.D.'],['Ilana Elizarov'],['Alva Lafer'],['Anat Lyubin'],['Noa Eden'],['Eden Pichotto','direct Ph.D.'],['Niv Skrabyanskis']]),
- grp('M.Sc. students',[['Hila Elbaz'],['Lipaz Glam'],['Yael Minkov'],['Zohar Zlotnik']])
+ grp('Ph.D. students',[['Si Naftaly-Kiros','','si-naftaly'],['Rawan Mhajne','','rawan-mahajne'],['Ofri Vizenblit','direct Ph.D.'],['Ilana Elizarov'],['Alva Lafer'],['Anat Lyubin-Haimov','','anat-lyubin'],['Noa Navon','','noa-eden'],['Eden Pichotto','direct Ph.D.'],['Niv Skrabyanskis']]),
+ grp('M.Sc. students',[['Hila Elbaz-Assor','','hila-elbaz'],['Lipaz David-Glam','','lipaz-glam'],['Yael Minkov'],['Zohar Zlotnik']])
 ].join('');
 document.getElementById('alumni').innerHTML=[
- grp('Former Ph.D. students',[['Sivan Arber','2021–2026']]),
- grp('Former M.Sc. students',[['Sivan Barash','2021–2023, cum laude'],['Shir Erez','2022–2024, summa cum laude'],['Roni Baron','2022–2024, cum laude'],['Anat Lyubin','2023–2025']])
+ grp('Former Ph.D. students',[['Sivan Arber-Raviv','2021–2026','sivan-arber']]),
+ grp('Former M.Sc. students',[['Sivan Barash','2021–2023, cum laude'],['Shir Erez','2022–2024, summa cum laude'],['Roni Baron','2022–2024, cum laude'],['Anat Lyubin-Haimov','2023–2025','anat-lyubin']])
 ].join('');
 
 /* publications: authors, title, journal, year, details, type a/r/p, corresponding */
