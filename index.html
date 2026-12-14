@@ -161,7 +161,7 @@ main:focus{outline:none}
   <p class="lead">We build biomimetic nanoparticles from human cell membranes, human breast milk and human plasma proteins, so a therapy addresses diseased tissue in the body's own biochemical language.</p>
   <div class="btns"><a class="pill" href="#science">Explore the science</a><a class="pill l" href="#publications">View publications</a></div>
   <div class="stats" aria-label="The lab in numbers">
-    <div><b data-n="31">31</b><span>refereed papers</span></div>
+    <div><b data-n="32">32</b><span>refereed papers</span></div>
     <div><b data-n="6">6</b><span>reviews</span></div>
     <div><b data-n="7">7</b><span>patents and applications</span></div>
     <div><b data-n="3169">3169</b><span>citations</span></div>
@@ -541,6 +541,7 @@ html.ul a{text-decoration:underline!important;text-underline-offset:3px}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const news=[
+ ['December 2026','Tumorosomes published in Advanced Science','Led by Ofri Vizenblit with Rawan Mhajne, the lab dressed liposomal doxorubicin in the tumor\'s own membrane proteins so that it finds its way to triple-negative breast tumors. In mice, Tumorosomes delivered 47.5 times more drug to the tumor and produced 4.8 times smaller tumors, with no signs of the heart, kidney and liver damage that free doxorubicin causes.','https://doi.org/10.1002/advs.79236'],
  ['December 2026','Talk for Technion Excellence Program students','On the fourth night of Hanukkah, Prof. Zinger shared the lab\'s research with students of the Technion Excellence Programs, discussing how new scientific approaches might one day improve cancer treatment and diagnostics. The talk was dedicated to the memory of Assaf Eltzur.'],
  ['December 2026','Assaf Zinger promoted to Associate Professor with tenure','Prof. Zinger was promoted to Associate Professor with tenure in the Wolfson Faculty of Chemical Engineering at the Technion.'],
  ['December 2026','Four design rules for biomimetic nanoparticles, presented in London','Prof. Zinger presented the lab\'s four design rules for biomimetic nanoparticles at the Formulation Conference of the Royal Society of Chemistry in London.'],
@@ -555,7 +556,7 @@ const news=[
  ['2025','CRS Young Investigator and Rita Levi-Montalcini awards','Assaf Zinger received the Controlled Release Society Young Investigator Award and the Rita Levi-Montalcini Award.'],
  ['2025','Human breast milk boosts intestinal permeability','Si Naftaly and colleagues published in the Journal of Controlled Release on using human breast milk to improve oral absorption of nanoparticles and macromolecules.']
 ];
-document.getElementById('newslist').innerHTML=news.map(n=>`<div><time>${esc(n[0])}</time><article><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></article></div>`).join('');
+document.getElementById('newslist').innerHTML=news.map(n=>`<div><time>${esc(n[0])}</time><article><h3>${esc(n[1])}</h3><p>${esc(n[2])}${n[3]?` <a href="${esc(n[3])}" target="_blank" rel="noopener">Read the paper →</a>`:''}</p></article></div>`).join('');
 
 const programs=[
  ['Human breast milk','Oral delivery','We study how breast milk carries its components across the infant gut and use it as a blueprint for breast milk biomimetic nanoparticles that deliver drugs by mouth instead of by injection.','Funded by ERC Starting Grant MILKOSOMES'],
@@ -621,6 +622,7 @@ document.getElementById('alumni').innerHTML=[
 /* publications: authors, title, journal, year, details, type a/r/p, corresponding */
 const pubs=[
  ['Naftaly S, Gross Lev T, Angel A, Haimovich-Caspi L, Erez S, Yanovich-Ben-Uriel C, Brunwasser-Meirom M, Aran D, Zinger A','Breastfeeding Enables Systemic Transfer of Functional Maternal Immune Cells to Neonates','bioRxiv',2026,'','p',1],
+ ['Vizenblit O, Mhajne R, Zinger A','Tumorosomes Harness Tumor Membrane Identity for Homotypic Doxorubicin Delivery in Triple-Negative Breast Cancer','Adv Sci',2026,'open access','a',1],
  ['Lyubin Haimov A, Barash Shahar S, Gross Lev T, Elizarov I, Pichotto E, Mhajne R, Haimovich Caspi L, Zinger A','Co-Assembly of Membrane Proteins and Lipid Nanoparticles Enables Biomimetic RNA Delivery with Enhanced Cell-Dependent Interactions','Nano Lett',2026,'accepted','a',1],
  ['Vizenblit O, Mhajne R, Zinger A','Drug-free Immunotherapeutic Biomimetic Nanoparticles for Treating Triple-Negative Breast Cancer','ACS Nano',2026,'20(8):7001–7021','a',1],
  ['Arber-Raviv S, Mhajne R, Ben-Eliezer M, Gross-Lev T, Zinger A','Selective Membrane Protein Enrichment Enables Defined Biomimetic Nanoparticles for Endothelial Targeting','Small',2026,'e13548','a',1],
@@ -667,7 +669,7 @@ const coverOf=p=>{for(const k in covers)if(p[1].toLowerCase().startsWith(k.toLow
 if(Object.keys(covers).length)document.getElementById('fcov').hidden=false;
 /* links per paper: add a DOI (doi) or a PDF file in pdfs/ (pdf), keyed by the start of the title.
    Without a DOI, "Article" opens an exact-title search on PubMed (or Google Scholar where PubMed does not index the work). */
-const links={};
+const links={'Tumorosomes':{doi:'10.1002/advs.79236'}};
 const notPubMed=['Breastfeeding Enables','The Evolution of Tumor-Targeted','Speak up!'];
 const linkOf=p=>{for(const k in links)if(p[1].toLowerCase().startsWith(k.toLowerCase()))return links[k];return {}};
 let CIT=null;
