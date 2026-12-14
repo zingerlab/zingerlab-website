@@ -579,7 +579,7 @@ const principles=[
 ];
 document.getElementById('principles').innerHTML=principles.map(p=>`<div class="card${p[2]?' wide':''}"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
 
-const PH=['zohar-zlotnik','devorah-cahn','niv-skrabyanskis','hila-elbaz','lipaz-glam','noa-eden','alva-lafer','anat-lyubin','eden-pichotto','ilana-elizarov','lilach-caspi','ofri-vizenblit','rawan-mahajne','roni-baron','shir-erez','si-naftaly','sivan-arber','sivan-barash','tamar-gross-lev'];
+const PH=['yael-minkov','zohar-zlotnik','devorah-cahn','niv-skrabyanskis','hila-elbaz','lipaz-glam','noa-eden','alva-lafer','anat-lyubin','eden-pichotto','ilana-elizarov','lilach-caspi','ofri-vizenblit','rawan-mahajne','roni-baron','shir-erez','si-naftaly','sivan-arber','sivan-barash','tamar-gross-lev'];
 const slug=n=>n.replace(/^Dr\. /,'').toLowerCase().replace(/[^a-z]+/g,'-').replace(/-+$/,'');
 const ini=n=>n.replace(/^Dr\. /,'').split(/[\s-]+/).map(w=>w[0]).slice(0,2).join('');
 const contacts={
@@ -595,7 +595,8 @@ const contacts={
  'anat-lyubin':{email:'slyuanat@campus.technion.ac.il',linkedin:''},
  'eden-pichotto':{email:'eden14497@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/eden-pichotto-37316623b'},
  'hila-elbaz':{email:'hilaelbaz@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/hila-elbaz-assor'},
- 'lipaz-glam':{email:'lipazdavid@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/lipaz-glam-331260249'}
+ 'lipaz-glam':{email:'lipazdavid@campus.technion.ac.il',linkedin:'https://il.linkedin.com/in/lipaz-glam-331260249'},
+ 'yael-minkov':{email:'yael.minkov@campus.technion.ac.il',linkedin:''}
 };
 const ICO_MAIL='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const ICO_IN='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>';
