@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "source": "OpenAlex",
  "papers": {
   "Breastfeeding Enables Systemic Transfer of Functional Maternal Immune Cells to Neonates": {
@@ -39,7 +39,7 @@
    "doi": "10.1016/j.ijbiomac.2025.141461"
   },
   "Exploring the impact of commonly used ionizable and pegylated lipids on mRNA-LNPs: A combined in vitro and preclinical perspective": {
-   "cites": 88,
+   "cites": 89,
    "doi": "10.1016/j.jconrel.2024.11.010"
   },
   "Sex dependent improvement in traumatic brain injury outcomes after liposomal delivery of dexamethasone in mice": {
@@ -87,7 +87,7 @@
    "doi": "10.3390/nano10112172"
   },
   "Loss of p53 drives neuron reprogramming in head and neck cancer": {
-   "cites": 505,
+   "cites": 506,
    "doi": "10.1038/s41586-020-1996-3"
   },
   "Rapamycin-loaded biomimetic nanoparticles reverse vascular inflammation": {
@@ -107,7 +107,7 @@
    "doi": "10.1039/c9bm01766f"
   },
   "Collagenase nanoparticles enhance the penetration of drugs into pancreatic tumors": {
-   "cites": 343,
+   "cites": 344,
    "doi": "10.1021/acsnano.9b02395"
   },
   "Macrophage-derived nanovesicles exert intrinsic anti-inflammatory properties and prolong survival in sepsis through a direct interaction with macrophages": {
@@ -115,11 +115,11 @@
    "doi": "10.1039/c9nr04253a"
   },
   "Tailoring the lipid composition of nanoparticles modulates their cellular uptake and affects the viability of triple negative breast cancer cells": {
-   "cites": 122,
+   "cites": 123,
    "doi": "10.1016/j.jconrel.2019.06.025"
   },
   "Sodium bicarbonate nanoparticles modulate the tumor pH and enhance the cellular uptake of doxorubicin": {
-   "cites": 101,
+   "cites": 102,
    "doi": "10.1016/j.jconrel.2019.01.004"
   },
   "Proteolytic nanoparticles replace a surgical blade by controllably remodeling the oral connective tissue": {
@@ -127,7 +127,7 @@
    "doi": "10.1021/acsnano.7b07983"
   },
   "Therapeutic nanoparticles penetrate leaves and deliver nutrients to agricultural crops": {
-   "cites": 245,
+   "cites": 246,
    "doi": "10.1038/s41598-018-25197-y"
   },
   "Synthetic cells synthesize therapeutic proteins inside tumors": {
