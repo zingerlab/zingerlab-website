@@ -545,7 +545,7 @@ const news=[
  ['December 2026','Talk for Technion Excellence Program students','On the fourth night of Hanukkah, Prof. Zinger shared the lab\'s research with students of the Technion Excellence Programs, discussing how new scientific approaches might one day improve cancer treatment and diagnostics. The talk was dedicated to the memory of Assaf Eltzur.'],
  ['December 2026','Assaf Zinger promoted to Associate Professor with tenure','Prof. Zinger was promoted to Associate Professor with tenure in the Wolfson Faculty of Chemical Engineering at the Technion.'],
  ['December 2026','Four design rules for biomimetic nanoparticles, presented in London','Prof. Zinger presented the lab\'s four design rules for biomimetic nanoparticles at the Formulation Conference of the Royal Society of Chemistry in London.'],
- ['2026','Nano Letters paper on biomimetic RNA delivery accepted','Anat Lyubin Haimov and colleagues show that co-assembling membrane proteins with lipid nanoparticles enables biomimetic RNA delivery with enhanced cell-dependent interactions.'],
+ ['December 2026','Nano Letters paper on biomimetic RNA delivery published','Anat Lyubin Haimov and colleagues show that co-assembling membrane proteins with lipid nanoparticles enables biomimetic RNA delivery with enhanced cell-dependent interactions.'],
  ['2026','ACS Nano: drug-free immunotherapy for triple-negative breast cancer','Ofri Vizenblit and colleagues report immunotherapeutic biomimetic nanoparticles that treat triple-negative breast cancer without a drug payload.'],
  ['2026','Sivan Arber completes her PhD','Congratulations to Sivan Arber, the lab\'s first Ph.D. graduate, whose work on selective membrane-protein enrichment was published in Small.'],
  ['2026','BSF Bergmann Memorial Research Award','Assaf Zinger received the Bergmann Memorial Research Award from the US–Israel Binational Science Foundation.'],
@@ -628,7 +628,7 @@ document.getElementById('alumni').innerHTML=[
 const pubs=[
  ['Naftaly S, Gross Lev T, Angel A, Haimovich-Caspi L, Erez S, Yanovich-Ben-Uriel C, Brunwasser-Meirom M, Aran D, Zinger A','Breastfeeding Enables Systemic Transfer of Functional Maternal Immune Cells to Neonates','bioRxiv',2026,'','p',1],
  ['Vizenblit O, Mhajne R, Zinger A','Tumorosomes Harness Tumor Membrane Identity for Homotypic Doxorubicin Delivery in Triple-Negative Breast Cancer','Adv Sci',2026,'open access','a',1],
- ['Lyubin Haimov A, Barash Shahar S, Gross Lev T, Elizarov I, Pichotto E, Mhajne R, Haimovich Caspi L, Zinger A','Co-Assembly of Membrane Proteins and Lipid Nanoparticles Enables Biomimetic RNA Delivery with Enhanced Cell-Dependent Interactions','Nano Lett',2026,'accepted','a',1],
+ ['Lyubin Haimov A, Barash Shahar S, Gross Lev T, Elizarov I, Pichotto E, Mhajne R, Haimovich Caspi L, Zinger A','Co-Assembly of Membrane Proteins and Lipid Nanoparticles Enables Biomimetic RNA Delivery with Enhanced Cell-Dependent Interactions','Nano Lett',2026,'26(48):16580','a',1],
  ['Vizenblit O, Mhajne R, Zinger A','Drug-free Immunotherapeutic Biomimetic Nanoparticles for Treating Triple-Negative Breast Cancer','ACS Nano',2026,'20(8):7001–7021','a',1],
  ['Arber-Raviv S, Mhajne R, Ben-Eliezer M, Gross-Lev T, Zinger A','Selective Membrane Protein Enrichment Enables Defined Biomimetic Nanoparticles for Endothelial Targeting','Small',2026,'e13548','a',1],
  ['Regev-Yehishalom O, Vizenblit O, Osmanov V, Hendel G, Zinger A, Bianco-Peled H','An injectable kappa-carrageenan/konjac-glucomannan microgel platform for localized and controlled release of doxorubicin-loaded biomimetic nanoparticles','Carbohydr Polym',2026,'125786','a',1],
@@ -674,12 +674,12 @@ const coverOf=p=>{for(const k in covers)if(p[1].toLowerCase().startsWith(k.toLow
 if(Object.keys(covers).length)document.getElementById('fcov').hidden=false;
 /* links per paper: add a DOI (doi) or a PDF file in pdfs/ (pdf), keyed by the start of the title.
    Without a DOI, "Article" opens an exact-title search on PubMed (or Google Scholar where PubMed does not index the work). */
-const links={'Tumorosomes':{doi:'10.1002/advs.79236'}};
+const links={'Co-Assembly of Membrane Proteins':{url:'https://pubs.acs.org/nalefd/article/26/48/16580/5476050/Coassembly-of-Membrane-Proteins-and-Lipid'},'Tumorosomes':{doi:'10.1002/advs.79236'}};
 const notPubMed=['Breastfeeding Enables','The Evolution of Tumor-Targeted','Speak up!'];
 const linkOf=p=>{for(const k in links)if(p[1].toLowerCase().startsWith(k.toLowerCase()))return links[k];return {}};
 let CIT=null;
 const citOf=p=>CIT&&CIT.papers&&CIT.papers[p[1]];
-const artURL=p=>{const l=linkOf(p);const d=l.doi||(citOf(p)||{}).doi;if(d)return 'https://doi.org/'+d;if(/accepted|in press/i.test(p[4]))return '';
+const artURL=p=>{const l=linkOf(p);if(l.url)return l.url;const d=l.doi||(citOf(p)||{}).doi;if(d)return 'https://doi.org/'+d;if(/accepted|in press/i.test(p[4]))return '';
  const words=p[1].replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
  return notPubMed.some(k=>p[1].startsWith(k))?'https://scholar.google.com/scholar?q='+encodeURIComponent(words):'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(words)};
 let filt='';
