@@ -1,154 +1,386 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "source": "OpenAlex",
  "papers": {
   "Breastfeeding Enables Systemic Transfer of Functional Maternal Immune Cells to Neonates": {
    "cites": 0,
-   "doi": "10.64898/2026.11.17.767284"
+   "doi": "10.64898/2026.11.17.767284",
+   "oa_status": "green",
+   "license": "cc-by",
+   "version": "submittedVersion",
+   "oa_url": "https://www.biorxiv.org/content/biorxiv/early/2026/11/19/2026.11.17.767284.full.pdf",
+   "oa_version": "submittedVersion",
+   "oa_license": "cc-by"
+  },
+  "Tumorosomes Harness Tumor Membrane Identity for Homotypic Doxorubicin Delivery in Triple-Negative Breast Cancer": {
+   "cites": 0,
+   "doi": "10.1002/advs.79236",
+   "oa_status": "gold",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/advs.79236",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Drug-free Immunotherapeutic Biomimetic Nanoparticles for Treating Triple-Negative Breast Cancer": {
-   "cites": 7,
-   "doi": "10.1021/acsnano.5c18774"
+   "cites": 8,
+   "doi": "10.1021/acsnano.5c18774",
+   "oa_status": "hybrid",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://pubs.acs.org/doi/pdf/10.1021/acsnano.5c18774?ref=article_openPDF",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Selective Membrane Protein Enrichment Enables Defined Biomimetic Nanoparticles for Endothelial Targeting": {
    "cites": 10,
-   "doi": "10.1002/smll.202513548"
+   "doi": "10.1002/smll.202513548",
+   "oa_status": "hybrid",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/smll.202513548",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "An injectable kappa-carrageenan/konjac-glucomannan microgel platform for localized and controlled release of doxorubicin-loaded biomimetic nanoparticles": {
    "cites": 1,
-   "doi": "10.1016/j.carbpol.2026.125786"
+   "doi": "10.1016/j.carbpol.2026.125786",
+   "oa_status": "hybrid",
+   "license": "cc-by-nc-nd",
+   "version": "publishedVersion",
+   "oa_url": "https://www.sciencedirect.com/science/article/pii/S0144861726009033/pdf",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by-nc-nd"
   },
   "Extracellular vesicles from stem cells rescue cellular phenotypes and behavioral deficits in SHANK3-associated ASD neuronal and mouse models": {
    "cites": 14,
-   "doi": "10.1038/s41419-026-08474-x"
+   "doi": "10.1038/s41419-026-08474-x",
+   "oa_status": "gold",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://www.nature.com/articles/s41419-026-08474-x.pdf",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Designing nanomedicine to overcome therapeutic challenges in pregnancy": {
    "cites": 0,
-   "doi": "10.1038/s44222-025-00390-7"
+   "doi": "10.1038/s44222-025-00390-7",
+   "oa_status": "closed",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": null,
+   "oa_version": null,
+   "oa_license": null
   },
   "Engineering Biomimetic Nanoparticle Performance Through Fabrication Method Selection: Turbulent Jet Mixing, Microfluidics, and Extrusion": {
-   "cites": 14,
-   "doi": "10.1002/smtd.202501770"
+   "cites": 15,
+   "doi": "10.1002/smtd.202501770",
+   "oa_status": "hybrid",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://doi.org/10.1002/smtd.202501770",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Harnessing the Potential of Human Breast Milk to Boost Intestinal Permeability for Nanoparticles and Macromolecules": {
    "cites": 8,
-   "doi": "10.1016/j.jconrel.2025.01.049"
+   "doi": "10.1016/j.jconrel.2025.01.049",
+   "oa_status": "hybrid",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://doi.org/10.1016/j.jconrel.2025.01.049",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Synergistic Kappa-Carrageenan/Konjac-Glucomannan Hydrogels for the Tunable and Controlled Release of Biomimetic Nanoparticles": {
    "cites": 11,
-   "doi": "10.1016/j.ijbiomac.2025.141461"
+   "doi": "10.1016/j.ijbiomac.2025.141461",
+   "oa_status": "hybrid",
+   "license": "cc-by-nc-nd",
+   "version": "publishedVersion",
+   "oa_url": "https://www.sciencedirect.com/science/article/pii/S0141813025020124/pdf",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by-nc-nd"
   },
   "Exploring the impact of commonly used ionizable and pegylated lipids on mRNA-LNPs: A combined in vitro and preclinical perspective": {
-   "cites": 89,
-   "doi": "10.1016/j.jconrel.2024.11.010"
+   "cites": 90,
+   "doi": "10.1016/j.jconrel.2024.11.010",
+   "oa_status": "hybrid",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://doi.org/10.1016/j.jconrel.2024.11.010",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Sex dependent improvement in traumatic brain injury outcomes after liposomal delivery of dexamethasone in mice": {
    "cites": 19,
-   "doi": "10.1002/btm2.10647"
+   "doi": "10.1002/btm2.10647",
+   "oa_status": "gold",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/btm2.10647",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Harnessing RNA technology to advance therapeutic vaccine antigens against Chagas disease": {
    "cites": 25,
-   "doi": "10.1021/acsami.3c18830"
+   "doi": "10.1021/acsami.3c18830",
+   "oa_status": "hybrid",
+   "license": "cc-by-nc-nd",
+   "version": "publishedVersion",
+   "oa_url": "https://pubs.acs.org/doi/pdf/10.1021/acsami.3c18830",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by-nc-nd"
   },
   "Unleashing the potential of cell biomimetic nanoparticles: Strategies and challenges in their design and fabrication for therapeutic applications": {
-   "cites": 39,
-   "doi": "10.1016/j.jconrel.2023.04.040"
+   "cites": 40,
+   "doi": "10.1016/j.jconrel.2023.04.040",
+   "oa_status": "closed",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": null,
+   "oa_version": null,
+   "oa_license": null
   },
   "Speak up! But how?": {
    "cites": 0,
-   "doi": "10.1038/s44222-023-00121-w"
+   "doi": "10.1038/s44222-023-00121-w",
+   "oa_status": "closed",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": null,
+   "oa_version": null,
+   "oa_license": null
   },
   "Artificially intelligent nanoarray detects various cancers by liquid biopsy of volatile markers": {
    "cites": 31,
-   "doi": "10.1002/adhm.202200356"
+   "doi": "10.1002/adhm.202200356",
+   "oa_status": "hybrid",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adhm.202200356",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Nanoparticles accumulate in the female reproductive system during ovulation affecting cancer treatment and fertility": {
    "cites": 60,
-   "doi": "10.1021/acsnano.1c07237"
+   "doi": "10.1021/acsnano.1c07237",
+   "oa_status": "green",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7613117/",
+   "oa_version": "acceptedVersion",
+   "oa_license": null
   },
   "Humanized Biomimetic Nanovesicles for Neuron Targeting": {
-   "cites": 39,
-   "doi": "10.1002/advs.202101437"
+   "cites": 40,
+   "doi": "10.1002/advs.202101437",
+   "oa_status": "gold",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/advs.202101437",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Biomimetic nanoparticles as a theranostic tool for traumatic brain injury": {
    "cites": 78,
-   "doi": "10.1002/adfm.202100722"
+   "doi": "10.1002/adfm.202100722",
+   "oa_status": "hybrid",
+   "license": "cc-by-nc-nd",
+   "version": "publishedVersion",
+   "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adfm.202100722",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by-nc-nd"
   },
   "Enhancing inflammation targeting using tunable leukocyte-based biomimetic nanoparticles": {
    "cites": 93,
-   "doi": "10.1021/acsnano.0c05792"
+   "doi": "10.1021/acsnano.0c05792",
+   "oa_status": "hybrid",
+   "license": "cc-by-nc-nd",
+   "version": "publishedVersion",
+   "oa_url": "https://pubs.acs.org/doi/pdf/10.1021/acsnano.0c05792",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by-nc-nd"
   },
   "Biomimetic nano drug delivery carriers for treating cardiovascular diseases": {
    "cites": 37,
-   "doi": "10.1016/j.nano.2021.102360"
+   "doi": "10.1016/j.nano.2021.102360",
+   "oa_status": "closed",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": null,
+   "oa_version": null,
+   "oa_license": null
   },
   "Bioinspired extracellular vesicles: lessons learned from nature for biomedicine and bioengineering": {
    "cites": 31,
-   "doi": "10.3390/nano10112172"
+   "doi": "10.3390/nano10112172",
+   "oa_status": "gold",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://www.mdpi.com/2079-4991/10/11/2172/pdf?version=1604545508",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Loss of p53 drives neuron reprogramming in head and neck cancer": {
    "cites": 506,
-   "doi": "10.1038/s41586-020-1996-3"
+   "doi": "10.1038/s41586-020-1996-3",
+   "oa_status": "green",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9723538/pdf/nihms-1826633.pdf",
+   "oa_version": "acceptedVersion",
+   "oa_license": null
   },
   "Rapamycin-loaded biomimetic nanoparticles reverse vascular inflammation": {
    "cites": 190,
-   "doi": "10.1161/circresaha.119.315185"
+   "doi": "10.1161/circresaha.119.315185",
+   "oa_status": "hybrid",
+   "license": "cc-by-nc-nd",
+   "version": "publishedVersion",
+   "oa_url": "https://www.ahajournals.org/doi/pdf/10.1161/CIRCRESAHA.119.315185",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by-nc-nd"
   },
   "Reproducible and Characterized Method for Ponatinib Encapsulation into Biomimetic Lipid Nanoparticles as a Platform for Multi-Tyrosine Kinase-Targeted Therapy": {
    "cites": 28,
-   "doi": "10.1021/acsabm.0c00685"
+   "doi": "10.1021/acsabm.0c00685",
+   "oa_status": "hybrid",
+   "license": "other-oa",
+   "version": "publishedVersion",
+   "oa_url": "https://pubs.acs.org/doi/pdf/10.1021/acsabm.0c00685",
+   "oa_version": "publishedVersion",
+   "oa_license": "other-oa"
   },
   "Intravital imaging of vascular anomalies and extracellular matrix remodeling in orthotopic pancreatic tumors": {
    "cites": 20,
-   "doi": "10.1002/ijc.32759"
+   "doi": "10.1002/ijc.32759",
+   "oa_status": "closed",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": null,
+   "oa_version": null,
+   "oa_license": null
   },
   "Leukocyte-mimicking nanovesicles for effective doxorubicin delivery to treat breast cancer and melanoma": {
-   "cites": 101,
-   "doi": "10.1039/c9bm01766f"
+   "cites": 102,
+   "doi": "10.1039/c9bm01766f",
+   "oa_status": "closed",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": null,
+   "oa_version": null,
+   "oa_license": null
   },
   "Collagenase nanoparticles enhance the penetration of drugs into pancreatic tumors": {
-   "cites": 344,
-   "doi": "10.1021/acsnano.9b02395"
+   "cites": 346,
+   "doi": "10.1021/acsnano.9b02395",
+   "oa_status": "green",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6837877/",
+   "oa_version": "acceptedVersion",
+   "oa_license": null
   },
   "Macrophage-derived nanovesicles exert intrinsic anti-inflammatory properties and prolong survival in sepsis through a direct interaction with macrophages": {
    "cites": 64,
-   "doi": "10.1039/c9nr04253a"
+   "doi": "10.1039/c9nr04253a",
+   "oa_status": "closed",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": null,
+   "oa_version": null,
+   "oa_license": null
   },
   "Tailoring the lipid composition of nanoparticles modulates their cellular uptake and affects the viability of triple negative breast cancer cells": {
    "cites": 123,
-   "doi": "10.1016/j.jconrel.2019.06.025"
+   "doi": "10.1016/j.jconrel.2019.06.025",
+   "oa_status": "green",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6660975/pdf/EMS83804.pdf",
+   "oa_version": "acceptedVersion",
+   "oa_license": null
   },
   "Sodium bicarbonate nanoparticles modulate the tumor pH and enhance the cellular uptake of doxorubicin": {
    "cites": 102,
-   "doi": "10.1016/j.jconrel.2019.01.004"
+   "doi": "10.1016/j.jconrel.2019.01.004",
+   "oa_status": "green",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6660974/pdf/EMS83803.pdf",
+   "oa_version": "acceptedVersion",
+   "oa_license": null
   },
   "Proteolytic nanoparticles replace a surgical blade by controllably remodeling the oral connective tissue": {
    "cites": 27,
-   "doi": "10.1021/acsnano.7b07983"
+   "doi": "10.1021/acsnano.7b07983",
+   "oa_status": "green",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6660973/",
+   "oa_version": "acceptedVersion",
+   "oa_license": null
   },
   "Therapeutic nanoparticles penetrate leaves and deliver nutrients to agricultural crops": {
    "cites": 246,
-   "doi": "10.1038/s41598-018-25197-y"
+   "doi": "10.1038/s41598-018-25197-y",
+   "oa_status": "gold",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://www.nature.com/articles/s41598-018-25197-y.pdf",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Synthetic cells synthesize therapeutic proteins inside tumors": {
-   "cites": 166,
-   "doi": "10.1002/adhm.201701163"
+   "cites": 167,
+   "doi": "10.1002/adhm.201701163",
+   "oa_status": "green",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684359/",
+   "oa_version": "acceptedVersion",
+   "oa_license": null
   },
   "Nanoparticles target early-stage breast cancer metastasis in vivo": {
    "cites": 45,
-   "doi": "10.1088/1361-6528/aa8a3d"
+   "doi": "10.1088/1361-6528/aa8a3d",
+   "oa_status": "hybrid",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://iopscience.iop.org/article/10.1088/1361-6528/aa8a3d/pdf",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "Melanoma miRNA trafficking controls tumour primary niche formation": {
-   "cites": 229,
-   "doi": "10.1038/ncb3399"
+   "cites": 230,
+   "doi": "10.1038/ncb3399",
+   "oa_status": "closed",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": null,
+   "oa_version": null,
+   "oa_license": null
   },
   "Theranostic barcoded nanoparticles for personalized cancer medicine": {
    "cites": 156,
-   "doi": "10.1038/ncomms13325"
+   "doi": "10.1038/ncomms13325",
+   "oa_status": "gold",
+   "license": "cc-by",
+   "version": "publishedVersion",
+   "oa_url": "https://www.nature.com/articles/ncomms13325.pdf",
+   "oa_version": "publishedVersion",
+   "oa_license": "cc-by"
   },
   "The Evolution of Tumor-Targeted Drug Delivery: From the EPR Effect to Nanoswimmers": {
    "cites": 10,
-   "doi": "10.1002/ijch.201300061"
+   "doi": "10.1002/ijch.201300061",
+   "oa_status": "closed",
+   "license": null,
+   "version": "publishedVersion",
+   "oa_url": null,
+   "oa_version": null,
+   "oa_license": null
   }
  }
 }
