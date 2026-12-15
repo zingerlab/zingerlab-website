@@ -777,7 +777,8 @@ if(!still){
  const cols=['#ff2d55','#ff9500','#ffcc00','#34c759','#00c7ff','#5856d6','#ff2d92'];
  const bd=document.getElementById('buddy');let last=scrollY,ticking=false,lastSpark=0;
  const place=()=>{ticking=false;const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight),vh=innerHeight,sz=bd.offsetWidth;
-  const y=vh*.12+p*(vh*.78-sz)+Math.sin(p*14)*vh*.04,x=Math.sin(p*9)*-26,v=Math.min(Math.abs(scrollY-last),80);
+  const hb=Math.max(0,(document.querySelector('header')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom),top0=hb+44,bh=bd.offsetHeight||sz,span=Math.max(0,vh-top0-bh-44);
+  const y=Math.max(top0,top0+p*span+Math.sin(p*14)*Math.min(vh*.04,span*.1)),x=Math.sin(p*9)*-26,v=Math.min(Math.abs(scrollY-last),80);
   const dir=Math.sign(scrollY-last+.0001),tilt=Math.max(-14,Math.min(14,(scrollY-last)*.35));
   bd.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(tilt+Math.sin(p*30)*4).toFixed(1)}deg) scale(${(1+v/500).toFixed(3)})`;
   bd.style.filter=`drop-shadow(0 10px 14px rgba(0,0,0,.18)) hue-rotate(${(p*360).toFixed(0)}deg) saturate(1.15)`;
