@@ -91,12 +91,12 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 #buddy{position:fixed;right:-26px;top:0;width:190px;z-index:6;pointer-events:none;will-change:transform,filter;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
 #buddy img{width:100%;height:auto;display:block;transform:scaleX(-1);pointer-events:auto;cursor:pointer;transition:transform .25s}
 #buddy:hover img{transform:scaleX(-1) scale(1.08) rotate(-6deg)}
-#buddy .bub{position:absolute;right:62%;top:-6px;background:#000;color:#fff;font:700 13px Inter,sans-serif;padding:8px 12px;border-radius:14px 14px 2px 14px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
-#buddy:hover .bub,#buddy:focus-visible .bub{opacity:1;transform:none}
+#buddy .bub{position:absolute;right:62%;top:-6px;background:#000;color:#fff;font:700 13px Inter,sans-serif;padding:8px 12px;border-radius:14px 14px 2px 14px;white-space:nowrap;opacity:1;transition:transform .25s;pointer-events:auto;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#buddy:hover .bub,#buddy:focus-visible .bub{transform:scale(1.06)}
 body.on-life #buddy{display:none}
 .spark{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:4;animation:spark 1.4s ease-out forwards}
 @keyframes spark{from{opacity:.95;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.2)}}
-@media(max-width:900px){#buddy{width:110px;right:-30px;opacity:.85}}
+@media(max-width:900px){#buddy{width:110px;right:-30px;opacity:.85}#buddy .bub{font-size:11px;padding:6px 9px}}
 @media (prefers-reduced-motion:reduce){#buddy,.spark{display:none}}
 @media (prefers-reduced-motion:reduce){.mq .fund{flex-wrap:wrap;width:auto}#prog{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
