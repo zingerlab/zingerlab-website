@@ -34,7 +34,7 @@ def get(url):
 def lookup(title):
     q = urllib.parse.quote(re.sub(r"[,:|]", " ", title))
     url = (f"https://api.openalex.org/works?filter=title.search:{q}"
-           f"&per-page=10&select=id,doi,display_name,cited_by_count,authorships")
+           f"&per-page=10&select=id,doi,display_name,cited_by_count,authorships,open_access,primary_location,best_oa_location")
     best = None
     for w in get(url).get("results", []):
         names = " ".join((a.get("author") or {}).get("display_name", "") for a in w.get("authorships", []))
@@ -63,7 +63,16 @@ def main():
             w = None
         if w:
             doi = (w.get("doi") or "").replace("https://doi.org/", "")
-            papers[title] = {"cites": w["cited_by_count"], "doi": doi}
+            oa = w.get("open_access") or {}
+            loc = w.get("primary_location") or {}
+            best = w.get("best_oa_location") or {}
+            papers[title] = {"cites": w["cited_by_count"], "doi": doi,
+                             "oa_status": oa.get("oa_status"),
+                             "license": loc.get("license"),
+                             "version": loc.get("version"),
+                             "oa_url": oa.get("oa_url"),
+                             "oa_version": best.get("version"),
+                             "oa_license": best.get("license")}
             print(f"{w['cited_by_count']:5d}  {title[:70]}")
         elif title in old.get("papers", {}):
             papers[title] = old["papers"][title]
