@@ -584,7 +584,7 @@ const principles=[
 ];
 document.getElementById('principles').innerHTML=principles.map(p=>`<div class="card${p[2]?' wide':''}"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
 
-const PH=['yael-minkov','zohar-zlotnik','devorah-cahn','niv-skrabyanskis','hila-elbaz','lipaz-glam','noa-eden','alva-lafer','anat-lyubin','eden-pichotto','ilana-elizarov','lilach-caspi','ofri-vizenblit','rawan-mahajne','roni-baron','shir-erez','si-naftaly','sivan-arber','sivan-barash','tamar-gross-lev'];
+const PH=['maya-israeli','yael-minkov','zohar-zlotnik','devorah-cahn','niv-skrabyanskis','hila-elbaz','lipaz-glam','noa-eden','alva-lafer','anat-lyubin','eden-pichotto','ilana-elizarov','lilach-caspi','ofri-vizenblit','rawan-mahajne','roni-baron','shir-erez','si-naftaly','sivan-arber','sivan-barash','tamar-gross-lev'];
 const slug=n=>n.replace(/^Dr\. /,'').toLowerCase().replace(/[^a-z]+/g,'-').replace(/-+$/,'');
 const ini=n=>n.replace(/^Dr\. /,'').split(/[\s-]+/).map(w=>w[0]).slice(0,2).join('');
 const contacts={
