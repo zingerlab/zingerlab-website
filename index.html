@@ -60,12 +60,11 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 /* round two: progress bar, counters, parallax, drawn icons, marquee, slow zoom */
 #prog{position:fixed;top:0;left:0;right:0;box-sizing:border-box;min-height:24px;padding:4px 12px;background:#000;color:#fff;clip-path:inset(0 100% 0 0);z-index:20;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 clamp(10px,2.7vw,13px)/16px Inter,system-ui,sans-serif;letter-spacing:.02em}
 #prog q{font-style:italic}#prog a{color:#fff;text-decoration:underline;text-underline-offset:2px;margin-left:.5em}#prog a:hover{opacity:.8}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-bottom:1px solid var(--line)}
 .stats div{padding:28px 12px 30px 0}
 .stats b{display:block;font-size:clamp(32px,4.2vw,56px);white-space:nowrap;font-weight:900;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .stats span{display:block;margin-top:8px;font-size:14px;color:var(--mut)}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(5,minmax(0,1fr))}.stats b{font-size:clamp(26px,4.6vw,48px)}}
-@media(max-width:820px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats b{font-size:clamp(28px,6vw,40px)}}
+@media(max-width:820px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats b{font-size:clamp(28px,6vw,40px)}}
 @media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 #vg,.wavesp{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -170,8 +169,6 @@ main:focus{outline:none}
     <div><b data-n="27">27</b><span>invited lectures</span></div>
     <div><b data-n="15">15</b><span>international and national awards</span></div>
     <div><b data-n="1">1</b><span>company founded</span></div>
-    <div><b data-n="14" id="st-cur">14</b><span id="st-cur-l">graduate students in the lab</span></div>
-    <div><b data-n="5" id="st-grad">5</b><span>graduates (Ph.D. and M.Sc.)</span></div>
   </div>
 </div>
 
@@ -632,11 +629,6 @@ document.getElementById('alumni').innerHTML=[
  grp('Former Ph.D. students',[['Sivan Arber-Raviv','2021–2026','sivan-arber']]),
  grp('Former M.Sc. students',[['Sivan Barash','2021–2023, cum laude'],['Shir Erez','2022–2024, summa cum laude'],['Roni Baron','2022–2024, cum laude'],['Anat Lyubin-Haimov','2023–2025','anat-lyubin']])
 ].join('');
-{const cnt=(root,t)=>[...document.querySelectorAll(root+' .grp')].filter(g=>g.querySelector('.lab').textContent===t).reduce((n,g)=>n+g.querySelectorAll('li').length,0);
- const phd=cnt('#team','Ph.D. students'),msc=cnt('#team','M.Sc. students'),grad=cnt('#alumni','Former Ph.D. students')+cnt('#alumni','Former M.Sc. students');
- const a=document.getElementById('st-cur'),b=document.getElementById('st-grad');
- if(a&&phd+msc){a.dataset.n=a.textContent=phd+msc;document.getElementById('st-cur-l').textContent=`graduate students in the lab (${phd} Ph.D., ${msc} M.Sc.)`}
- if(b&&grad){b.dataset.n=b.textContent=grad}}
 
 /* publications: authors, title, journal, year, details, type a/r/p, corresponding */
 const pubs=[
