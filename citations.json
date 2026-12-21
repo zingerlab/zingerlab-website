@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-21",
  "source": "OpenAlex",
  "papers": {
   "Breastfeeding Enables Systemic Transfer of Functional Maternal Immune Cells to Neonates": {
@@ -103,7 +103,7 @@
    "oa_license": "cc-by-nc-nd"
   },
   "Exploring the impact of commonly used ionizable and pegylated lipids on mRNA-LNPs: A combined in vitro and preclinical perspective": {
-   "cites": 90,
+   "cites": 95,
    "doi": "10.1016/j.jconrel.2024.11.010",
    "oa_status": "hybrid",
    "license": "cc-by",
@@ -113,7 +113,7 @@
    "oa_license": "cc-by"
   },
   "Sex dependent improvement in traumatic brain injury outcomes after liposomal delivery of dexamethasone in mice": {
-   "cites": 19,
+   "cites": 20,
    "doi": "10.1002/btm2.10647",
    "oa_status": "gold",
    "license": "cc-by",
@@ -163,12 +163,12 @@
    "oa_license": "cc-by"
   },
   "Nanoparticles accumulate in the female reproductive system during ovulation affecting cancer treatment and fertility": {
-   "cites": 60,
+   "cites": 62,
    "doi": "10.1021/acsnano.1c07237",
    "oa_status": "green",
    "license": null,
    "version": "publishedVersion",
-   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7613117/",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7613117/pdf/EMS145300.pdf",
    "oa_version": "acceptedVersion",
    "oa_license": null
   },
@@ -183,7 +183,7 @@
    "oa_license": "cc-by"
   },
   "Biomimetic nanoparticles as a theranostic tool for traumatic brain injury": {
-   "cites": 78,
+   "cites": 79,
    "doi": "10.1002/adfm.202100722",
    "oa_status": "hybrid",
    "license": "cc-by-nc-nd",
@@ -203,7 +203,7 @@
    "oa_license": "cc-by-nc-nd"
   },
   "Biomimetic nano drug delivery carriers for treating cardiovascular diseases": {
-   "cites": 37,
+   "cites": 38,
    "doi": "10.1016/j.nano.2021.102360",
    "oa_status": "closed",
    "license": null,
@@ -223,7 +223,7 @@
    "oa_license": "cc-by"
   },
   "Loss of p53 drives neuron reprogramming in head and neck cancer": {
-   "cites": 506,
+   "cites": 509,
    "doi": "10.1038/s41586-020-1996-3",
    "oa_status": "green",
    "license": null,
@@ -273,12 +273,12 @@
    "oa_license": null
   },
   "Collagenase nanoparticles enhance the penetration of drugs into pancreatic tumors": {
-   "cites": 346,
+   "cites": 353,
    "doi": "10.1021/acsnano.9b02395",
    "oa_status": "green",
    "license": null,
    "version": "publishedVersion",
-   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6837877/",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6837877/pdf/EMS84450.pdf",
    "oa_version": "acceptedVersion",
    "oa_license": null
   },
@@ -293,7 +293,7 @@
    "oa_license": null
   },
   "Tailoring the lipid composition of nanoparticles modulates their cellular uptake and affects the viability of triple negative breast cancer cells": {
-   "cites": 123,
+   "cites": 124,
    "doi": "10.1016/j.jconrel.2019.06.025",
    "oa_status": "green",
    "license": null,
@@ -318,12 +318,12 @@
    "oa_status": "green",
    "license": null,
    "version": "publishedVersion",
-   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6660973/",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6660973/pdf/EMS83791.pdf",
    "oa_version": "acceptedVersion",
    "oa_license": null
   },
   "Therapeutic nanoparticles penetrate leaves and deliver nutrients to agricultural crops": {
-   "cites": 246,
+   "cites": 249,
    "doi": "10.1038/s41598-018-25197-y",
    "oa_status": "gold",
    "license": "cc-by",
@@ -333,12 +333,12 @@
    "oa_license": "cc-by"
   },
   "Synthetic cells synthesize therapeutic proteins inside tumors": {
-   "cites": 167,
+   "cites": 171,
    "doi": "10.1002/adhm.201701163",
    "oa_status": "green",
    "license": null,
    "version": "publishedVersion",
-   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684359/",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684359/pdf/EMS83793.pdf",
    "oa_version": "acceptedVersion",
    "oa_license": null
   },
@@ -373,7 +373,7 @@
    "oa_license": "cc-by"
   },
   "The Evolution of Tumor-Targeted Drug Delivery: From the EPR Effect to Nanoswimmers": {
-   "cites": 10,
+   "cites": 11,
    "doi": "10.1002/ijch.201300061",
    "oa_status": "closed",
    "license": null,
